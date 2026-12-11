@@ -7,9 +7,9 @@
   --text: #1F2933;
   --accent: #2F6FED;
   --changed: #FFE9A8;
-  --flag-on: #2E9E5B;
+  --flag-on: #2A7F4B; /* darker than the design green so white text reaches 4.5:1 */
   --flag-off: #E4E8EE;
-  --error: #D64545;
+  --error: #CC4040; /* darker than the design red so error text reaches 4.5:1 on white */
   --muted: #52606D;
   --code-font: Consolas, "Courier New", monospace;
   --line-height: 24px;
@@ -101,7 +101,7 @@ button, select, textarea { font: inherit; }
   width: 48px;
   padding: 12px 8px 12px 4px;
   overflow: hidden;
-  color: #9AA5B1;
+  color: var(--muted); /* line numbers are text too, so they need 4.5:1 */
   font-family: var(--code-font);
   font-size: 15px;
   line-height: var(--line-height);
