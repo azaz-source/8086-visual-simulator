@@ -28,11 +28,13 @@ var Explain = (function () {
     return flags === "" ? sentence : sentence + " " + flags;
   }
 
+  // MOV: shows the copied value so the student can compare it with the source.
   function movedText(instruction, before, after) {
     return "Copied " + sourceText(instruction, before) + " into " + instruction.dest +
       ". " + instruction.dest + " is now " + Cpu.readReg(after, instruction.dest) + ".";
   }
 
+  // ADD: reports the stored result; explain() adds the changed flags.
   function addedText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var now = Cpu.readReg(after, instruction.dest);
@@ -40,6 +42,7 @@ var Explain = (function () {
       " (" + old + "). Result " + now + " stored in " + instruction.dest + ".";
   }
 
+  // SUB: reports the stored difference.
   function subtractedText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var now = Cpu.readReg(after, instruction.dest);
@@ -47,6 +50,7 @@ var Explain = (function () {
       " (" + old + "). Result " + now + " stored in " + instruction.dest + ".";
   }
 
+  // CMP: the result is thrown away, so it names equality in plain words.
   function comparedText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var relation = after.flags.ZF === 1 ? "They are equal, so ZF = 1." : "They are not equal, so ZF = 0.";
@@ -54,18 +58,21 @@ var Explain = (function () {
       " by subtracting. Result thrown away; only flags change. " + relation;
   }
 
+  // INC: reports the new value after adding one.
   function incrementedText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var now = Cpu.readReg(after, instruction.dest);
     return "Increased " + instruction.dest + " by 1. " + instruction.dest + " went from " + old + " to " + now + ".";
   }
 
+  // DEC: reports the new value after subtracting one.
   function decrementedText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var now = Cpu.readReg(after, instruction.dest);
     return "Decreased " + instruction.dest + " by 1. " + instruction.dest + " went from " + old + " to " + now + ".";
   }
 
+  // AND, OR and XOR share one sentence because only the verb changes.
   function logicText(instruction, before, after) {
     var old = Cpu.readReg(before, instruction.dest);
     var now = Cpu.readReg(after, instruction.dest);
@@ -73,20 +80,24 @@ var Explain = (function () {
       sourceText(instruction, before) + ". Result " + now + " stored in " + instruction.dest + ".";
   }
 
+  // JMP: there is no condition to explain.
   function jumpedText(instruction) {
     return 'Jumped to "' + instruction.target + '".';
   }
 
+  // JE: explains why the jump was or was not taken.
   function jumpIfZeroText(instruction, before, after) {
     if (after.flags.ZF === 1) return 'ZF is 1, so the jump to "' + instruction.target + '" was taken.';
     return "ZF is 0, so the jump was not taken.";
   }
 
+  // JNE: explains the opposite zero-flag condition.
   function jumpIfNotZeroText(instruction, before, after) {
     if (after.flags.ZF === 0) return 'ZF is 0, so the jump to "' + instruction.target + '" was taken.';
     return "ZF is 1, so the jump was not taken.";
   }
 
+  // LOOP: the new CX value decides whether the jump happens.
   function loopText(instruction, before, after) {
     var cx = Cpu.readReg(after, "CX");
     if (cx !== 0) return "CX decreased to " + cx + '. It is not zero, so jumped to "' + instruction.target + '".';
@@ -110,6 +121,7 @@ var Explain = (function () {
     return parts.join(" ");
   }
 
+  // Picks the wording for one changed flag.
   function flagClause(name, instruction, value) {
     var width = Cpu.regBits(instruction.dest);
     if (name === "ZF") {
@@ -126,6 +138,7 @@ var Explain = (function () {
       (value === 1 ? "does not fit" : "fits") + " in " + width + " bits.";
   }
 
+  // ADD carries out of the top bit; SUB borrows instead.
   function carryClause(instruction, value, width) {
     if (instruction.op === "ADD") {
       return "Carry flag = " + value + " because the result " +

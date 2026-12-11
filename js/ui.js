@@ -3,8 +3,7 @@
 (function () {
   "use strict";
 
-  var REGS16 = Cpu.REGS16;
-  var FLAGS = Cpu.FLAG_NAMES;
+  var REGS16 = Cpu.REGS16, FLAGS = Cpu.FLAG_NAMES;
   // Must match --line-height and the textarea padding in style.css.
   var lineHeight = 24;
   var padTop = 12;
@@ -15,6 +14,7 @@
   var lastError = null;
   var els = {};
 
+  // Looks up all stable ids once so the rest of the file can use els.*.
   function cacheElements() {
     var ids = { source: "source", gutter: "gutter", lineHighlight: "line-highlight",
       registerGrid: "register-grid", flagRow: "flag-row", explanationPanel: "explanation-panel",
@@ -22,12 +22,13 @@
       exampleSelect: "example-select", btnStep: "btn-step", btnRun: "btn-run", btnReset: "btn-reset" };
     Object.keys(ids).forEach(function (key) { els[key] = document.getElementById(ids[key]); });
   }
+
+  // Formats a number as fixed-width uppercase hex for the register cards.
   function hex(value, digits) {
     var text = (value >>> 0).toString(16).toUpperCase();
     while (text.length < digits) text = "0" + text;
     return text.slice(-digits);
   }
-
   // Builds the register rows once; renderRegisters only updates numbers.
   function buildRegisters() {
     REGS16.forEach(function (name) {
@@ -53,12 +54,11 @@
       els.flagRow.appendChild(box);
     });
   }
-
+  // Updates one data-reg node; missing halves are simply skipped.
   function setRegisterText(name, text) {
     var el = els.registerGrid.querySelector('[data-reg="' + name + '"]');
-    if (el !== null) el.textContent = text; // missing halves are simply skipped
+    if (el !== null) el.textContent = text;
   }
-
   // 16-bit values are the truth; the 8-bit halves are views of the same number.
   function renderRegisters(state) {
     REGS16.forEach(function (name) {
@@ -69,6 +69,7 @@
     });
   }
 
+  // Draws each flag as a lit/dim box and always shows the 0/1 value.
   function renderFlags(state) {
     FLAGS.forEach(function (flag) {
       var box = els.flagRow.querySelector('[data-flag="' + flag + '"]');
@@ -77,13 +78,12 @@
       box.querySelector(".flag-value").textContent = String(value);
     });
   }
-
+  // Shows the normal explanation state and removes any red error styling.
   function setExplanation(op, text) {
     els.explanationPanel.classList.remove("error");
     els.explanationOp.textContent = op;
     els.explanationText.textContent = text;
   }
-
   // Errors show "Error", the line number and a red marker on that line.
   function setError(line, message) {
     els.explanationPanel.classList.add("error");
@@ -97,8 +97,6 @@
     els.lineHighlight.classList.add("error");
     if (els.gutter.children[line - 1] !== undefined) els.gutter.children[line - 1].classList.add("error");
   }
-
-  function setStepCount(count) { els.stepCount.textContent = String(count); }
 
   // Highlights the next line to run; null hides it when finished.
   function setLine(line) {
@@ -116,7 +114,6 @@
     els.lineHighlight.style.display = "block";
     els.lineHighlight.style.top = (padTop + (line - 1) * lineHeight) + "px";
   }
-
   // Rebuilds the gutter after a text change, then restores the marker.
   function buildGutter() {
     var count = els.source.value.split("\n").length;
@@ -126,11 +123,11 @@
     els.gutter.scrollTop = els.source.scrollTop;
     setLine(currentLine);
   }
-
   // Flashes the rows and flag boxes that changed in the last step.
   function flashChanges(changes) {
     var marked = document.querySelectorAll(".changed");
     for (var i = 0; i < marked.length; i++) marked[i].classList.remove("changed");
+    // Marks one row/box so the CSS transition fades it back out.
     function mark(el) {
       if (el === null) return;
       el.classList.add("changed");
@@ -144,11 +141,12 @@
     });
   }
 
+  // Copies the whole CPU into the panels; called after every action.
   function applyState() {
     var state = Sim.getState();
-    renderRegisters(state); renderFlags(state); setStepCount(state.steps);
+    renderRegisters(state); renderFlags(state); els.stepCount.textContent = String(state.steps);
   }
-
+  // Sets the three buttons from the state table in 5_DESIGN.md.
   function setButtons(step, run, reset) {
     els.btnStep.disabled = !step; els.btnRun.disabled = !run; els.btnReset.disabled = !reset;
   }
@@ -178,20 +176,20 @@
     setButtons(true, true, true);
     return true;
   }
-
+  // Reloads edited code before Step/Run, so every action sees the current text.
+  function ensureLoaded() {
+    if (!dirty && loaded) return true;
+    return loadFromEditor();
+  }
   // Executes one instruction, reloading edited code first if needed.
   function onStep() {
-    if (dirty || !loaded) {
-      if (!loadFromEditor()) return;
-    }
+    if (!ensureLoaded()) return;
     applyResult(Sim.step());
   }
 
   // Runs to the end, an error or the step limit, then shows the final state.
   function onRun() {
-    if (dirty || !loaded) {
-      if (!loadFromEditor()) return;
-    }
+    if (!ensureLoaded()) return;
     var results = Sim.run();
     if (results.length === 0) {
       applyState();
@@ -199,7 +197,7 @@
     }
     applyResult(results[results.length - 1]);
   }
-
+  // Returns the screen to the starting state; a parse error stays visible.
   function onReset() {
     Sim.reset();
     applyState();
@@ -215,7 +213,6 @@
     setExplanation("Ready", "Press Step to run the first instruction.");
     setButtons(program.length > 0, program.length > 0, true);
   }
-
   // Any edit means the next Step or Run must reload the program.
   function onInput() {
     buildGutter();
@@ -227,6 +224,7 @@
     setButtons(true, true, true);
   }
 
+  // Shows one StepResult: state, explanation, next line, flashes, buttons.
   function applyResult(result) {
     applyState();
     if (!result.ok) {
@@ -246,7 +244,7 @@
     }
     setButtons(true, true, true);
   }
-
+  // Space or Enter steps when focus is not in an editor control.
   function onKeyDown(event) {
     if (event.key !== " " && event.key !== "Enter") return;
     var tag = document.activeElement.tagName;
@@ -256,6 +254,7 @@
     onStep();
   }
 
+  // Fills the dropdown from Examples so index.html stays free of program text.
   function populateExamples() {
     els.exampleSelect.innerHTML = "";
     Examples.programs.forEach(function (example, index) {
@@ -266,7 +265,7 @@
     });
     els.exampleSelect.disabled = false;
   }
-
+  // Loads an example, resets the marker and parses it straight away.
   function loadExample(index) {
     els.source.value = Examples.get(index).source;
     els.exampleSelect.value = String(index);
@@ -275,6 +274,7 @@
     loadFromEditor();
   }
 
+  // Connects the buttons, editor, picker and keyboard once at startup.
   function wireEvents() {
     els.btnStep.addEventListener("click", onStep);
     els.btnRun.addEventListener("click", onRun);
@@ -286,7 +286,7 @@
     });
     document.addEventListener("keydown", onKeyDown);
   }
-
+  // Builds the screen and shows the first example.
   function init() {
     cacheElements();
     buildRegisters();

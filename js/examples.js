@@ -55,6 +55,7 @@ var Examples = (function () {
     }
   ];
 
+  // Returns an example by index, defaulting to the first for safety.
   function get(index) {
     return PROGRAMS[index] === undefined ? PROGRAMS[0] : PROGRAMS[index];
   }
