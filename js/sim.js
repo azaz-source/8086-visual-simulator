@@ -30,10 +30,17 @@ var Sim = (function () {
     return Cpu.copyState(cpu);
   }
 
-  // Runs exactly one instruction and reports what changed.
-  function step() {
+  // Returns an error when Step or Run cannot start, so both use the same words.
+  function guard() {
     if (!loaded) return errorResult("There is no program loaded. Fix the code or choose an example.");
     if (cpu.halted) return errorResult("The program was stopped by the step limit. Press Reset to run it again.");
+    return null;
+  }
+
+  // Runs exactly one instruction and reports what changed.
+  function step() {
+    var blocked = guard();
+    if (blocked !== null) return blocked;
     if (cpu.pc >= program.length) return errorResult("The program has already finished. Press Reset to run it again.");
 
     var before = Cpu.copyState(cpu);
@@ -58,14 +65,8 @@ var Sim = (function () {
   function run(maxSteps) {
     var limit = typeof maxSteps === "number" && maxSteps > 0 ? maxSteps : DEFAULT_LIMIT;
     var results = [];
-    if (!loaded) {
-      results.push(errorResult("There is no program loaded. Fix the code or choose an example."));
-      return results;
-    }
-    if (cpu.halted) {
-      results.push(errorResult("The program was stopped by the step limit. Press Reset to run it again."));
-      return results;
-    }
+    var blocked = guard();
+    if (blocked !== null) return [blocked];
     for (var i = 0; i < limit; i++) {
       if (cpu.pc >= program.length || cpu.halted) break;
       var result = step();
@@ -79,10 +80,12 @@ var Sim = (function () {
     return results;
   }
 
+  // Returns a copy so callers cannot change the CPU by accident.
   function getState() {
     return Cpu.copyState(cpu);
   }
 
+  // Returns a copy so the UI cannot edit the parsed program.
   function getProgram() {
     return program.slice();
   }
@@ -103,6 +106,7 @@ var Sim = (function () {
     return changes;
   }
 
+  // The same empty result shape for every error path.
   function errorResult(message) {
     return {
       ok: false,

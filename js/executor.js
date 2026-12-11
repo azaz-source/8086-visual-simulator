@@ -43,10 +43,10 @@ var Executor = (function () {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
     var b = operandValue(instruction, cpu);
-    var result = (a + b) & maskOf(width);
+    var result = (a + b) & Cpu.maskOf(width);
     Cpu.writeReg(cpu, instruction.dest, result);
     setZeroAndSign(cpu, result, signBitOf(width));
-    cpu.flags.CF = (a + b) > maskOf(width) ? 1 : 0;
+    cpu.flags.CF = (a + b) > Cpu.maskOf(width) ? 1 : 0;
     cpu.flags.OF = ((a ^ result) & (b ^ result) & signBitOf(width)) !== 0 ? 1 : 0;
   }
 
@@ -55,7 +55,7 @@ var Executor = (function () {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
     var b = operandValue(instruction, cpu);
-    var result = (a - b) & maskOf(width);
+    var result = (a - b) & Cpu.maskOf(width);
     Cpu.writeReg(cpu, instruction.dest, result);
     setZeroAndSign(cpu, result, signBitOf(width));
     setSubtractFlags(cpu, a, b, result, width);
@@ -66,7 +66,7 @@ var Executor = (function () {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
     var b = operandValue(instruction, cpu);
-    var result = (a - b) & maskOf(width);
+    var result = (a - b) & Cpu.maskOf(width);
     setZeroAndSign(cpu, result, signBitOf(width));
     setSubtractFlags(cpu, a, b, result, width);
   }
@@ -75,7 +75,7 @@ var Executor = (function () {
   function increment(instruction, cpu) {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
-    var result = (a + 1) & maskOf(width);
+    var result = (a + 1) & Cpu.maskOf(width);
     Cpu.writeReg(cpu, instruction.dest, result);
     setZeroAndSign(cpu, result, signBitOf(width));
     cpu.flags.OF = ((a ^ result) & (1 ^ result) & signBitOf(width)) !== 0 ? 1 : 0;
@@ -85,7 +85,7 @@ var Executor = (function () {
   function decrement(instruction, cpu) {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
-    var result = (a - 1) & maskOf(width);
+    var result = (a - 1) & Cpu.maskOf(width);
     Cpu.writeReg(cpu, instruction.dest, result);
     setZeroAndSign(cpu, result, signBitOf(width));
     cpu.flags.OF = ((a ^ 1) & (a ^ result) & signBitOf(width)) !== 0 ? 1 : 0;
@@ -96,24 +96,27 @@ var Executor = (function () {
     var width = Cpu.regBits(instruction.dest);
     var a = Cpu.readReg(cpu, instruction.dest);
     var b = operandValue(instruction, cpu);
-    var result = BITWISE[instruction.op](a, b) & maskOf(width);
+    var result = BITWISE[instruction.op](a, b) & Cpu.maskOf(width);
     Cpu.writeReg(cpu, instruction.dest, result);
     setZeroAndSign(cpu, result, signBitOf(width));
     cpu.flags.CF = 0;
     cpu.flags.OF = 0;
   }
 
+  // JMP always moves the program counter to the label.
   function jump(instruction, cpu) {
     cpu.pc = instruction.targetIndex;
     return { jumped: true };
   }
 
+  // JE jumps only when the zero flag is set by a previous compare.
   function jumpIfZero(instruction, cpu) {
     if (cpu.flags.ZF === 0) return { jumped: false };
     cpu.pc = instruction.targetIndex;
     return { jumped: true };
   }
 
+  // JNE jumps only when the zero flag is clear.
   function jumpIfNotZero(instruction, cpu) {
     if (cpu.flags.ZF === 1) return { jumped: false };
     cpu.pc = instruction.targetIndex;
@@ -134,6 +137,7 @@ var Executor = (function () {
     return instruction.srcType === "reg" ? Cpu.readReg(cpu, instruction.src) : instruction.src;
   }
 
+  // ZF and SF are the same for every arithmetic and logic result.
   function setZeroAndSign(cpu, result, signBit) {
     cpu.flags.ZF = result === 0 ? 1 : 0;
     cpu.flags.SF = (result & signBit) !== 0 ? 1 : 0;
@@ -145,10 +149,7 @@ var Executor = (function () {
     cpu.flags.OF = ((a ^ b) & (a ^ result) & signBitOf(width)) !== 0 ? 1 : 0;
   }
 
-  function maskOf(width) {
-    return width === 8 ? 0xFF : 0xFFFF;
-  }
-
+  // The top bit of the width, used by the signed overflow tests.
   function signBitOf(width) {
     return width === 8 ? 0x80 : 0x8000;
   }

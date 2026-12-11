@@ -92,7 +92,7 @@ var Parser = (function () {
     if (mismatch) return { error: mismatch };
     var range = rangeProblem(src, dest.name, width);
     if (range) return { error: range };
-    var value = src.kind === "reg" ? src.name : src.value & maskOf(width);
+    var value = src.kind === "reg" ? src.name : src.value & Cpu.maskOf(width);
     return { instruction: { op: op, dest: dest.name, src: value, srcType: src.kind, line: lineNo, text: body } };
   }
 
@@ -176,12 +176,14 @@ var Parser = (function () {
     return null;
   }
 
+  // Explains a value that is too large, with an AX hint for 8-bit destinations.
   function tooBig(value, destName, width) {
     var message = value + " does not fit in " + destName + " (max " + MAX_VALUE[width] + ").";
     if (width === 8) message += " Use " + destName.charAt(0) + "X instead.";
     return message;
   }
 
+  // Explains a value below the signed minimum.
   function tooSmall(value, destName, width) {
     return value + " does not fit in " + destName + " (min " + MIN_VALUE[width] + ").";
   }
@@ -196,6 +198,7 @@ var Parser = (function () {
     });
   }
 
+  // Builds the unknown-instruction message and adds a hint when one is close.
   function unknownInstruction(word) {
     var hint = suggest(word.toUpperCase());
     var message = '"' + word + '" is not an instruction I know.';
@@ -235,10 +238,7 @@ var Parser = (function () {
     return previous[b.length];
   }
 
-  function maskOf(width) {
-    return width === 8 ? 0xFF : 0xFFFF;
-  }
-
+  // One error object with the source line, used everywhere.
   function errorAt(line, message) {
     return { line: line, message: message };
   }

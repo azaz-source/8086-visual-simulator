@@ -21,6 +21,11 @@ var Cpu = (function () {
     return REG_BITS[name];
   }
 
+  // Mask for an 8- or 16-bit value; the parser and executor both need it.
+  function maskOf(width) {
+    return width === 8 ? 0xFF : 0xFFFF;
+  }
+
   // A fresh CPU: all registers and flags zero, ready for line 0.
   function createState() {
     return {
@@ -72,6 +77,7 @@ var Cpu = (function () {
     FLAG_NAMES: FLAG_NAMES,
     isRegister: isRegister,
     regBits: regBits,
+    maskOf: maskOf,
     createState: createState,
     copyState: copyState,
     readReg: readReg,
