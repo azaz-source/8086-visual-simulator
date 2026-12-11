@@ -1,0 +1,9 @@
+/* Base styles only; the full screen design is built in Phase 1 (5_DESIGN.md). */
+body {
+  margin: 0;
+  padding: 32px;
+  background: #F5F7FA;
+  color: #1F2933;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+}

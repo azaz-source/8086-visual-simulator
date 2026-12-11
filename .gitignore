@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+.vscode/
+.opencode/

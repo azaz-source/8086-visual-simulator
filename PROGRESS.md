@@ -1,0 +1,74 @@
+# PROGRESS: live status for the owner
+
+**The AI keeps this file up to date** and sends the owner the same content as a message at the end of every phase, whenever it needs permission or an answer, and whenever something delays the plan. Progress must be **honest**: never round up.
+
+## Current status
+| Item | Value |
+|---|---|
+| Overall | 5% complete / 95% remaining |
+| Current phase | Phase 1: not started |
+| Tests | 0 / 0 passing |
+| Open bugs | 0 high, 0 medium, 0 low |
+| Code audit | not started |
+| Estimated time remaining | about 12 to 14 hours of agent work (1 to 2 days including owner replies) |
+| Model in use | DeepSeek V4.1 Flash Free |
+| Last updated | 2026-12-11 12:07 |
+
+## Phases and weights (total 100%)
+| Phase | Work | Weight | Done (%) | Status |
+|---|---|---|---|---|
+| 0 | Setup: folders, empty files, templates copied, `index.html` opens | 5% | 100 | DONE |
+| 1 | Parser + static screen with fake data | 25% | 0 | TODO |
+| 2 | CPU, executor, flags + explanations and examples | 25% | 0 | TODO |
+| 3 | UI connected to engine | 15% | 0 | TODO |
+| 4 | Full testing, bug fixing, code simplicity audit | 15% | 0 | TODO |
+| 5 | Report, demo script, viva questions | 10% | 0 | TODO |
+| 6 | Final review against `1_PRD.md` success criteria | 5% | 0 | TODO |
+| 7 | OPTIONAL `.exe` wrapper (needs owner approval) | bonus | 0 | NOT APPROVED |
+
+**How to compute overall %:** sum of (weight x phase done %) for phases 0 to 6. Phase 7 is not counted.
+
+## Update message format (use exactly this)
+```
+------------------------------------------------
+PROGRESS UPDATE  |  <date and time>
+Overall: <NN>% complete  |  <NN>% remaining
+Current phase: <phase name>  (<NN>% of this phase done)
+
+DONE since last update:
+  - ...
+IN PROGRESS NOW:
+  - ...
+NEXT (in order):
+  - ...
+TEST STATUS: <passed>/<total> tests passing
+BUGS: <open high> high, <open medium> medium, <open low> low
+CODE AUDIT: <not started | in progress | done>, lines saved so far: <N>
+GIT: last commit "<message>", <N> commits, last push <time>, repo <link>
+TIME: estimated <X> hours/days remaining (ahead / on plan / behind)
+
+RISKS / PROBLEMS:
+  - <none, or describe + proposed fix>
+
+I NEED FROM YOU:
+  1. <question, with 2-3 options and my recommendation>
+  - or "Nothing, continuing."
+------------------------------------------------
+```
+Keep it simple. Explain any technical term in one plain sentence.
+
+## Open questions for the owner
+| # | Date | Question | Options (recommended first) | Blocking? | Answer |
+|---|---|---|---|---|---|
+| 1 | 2026-12-11 | Report format, length and submission deadline for Phase 5? | Markdown + PDF export, or Markdown only; length to be confirmed | No (needed before Phase 5) | pending |
+
+## Update history
+| Date | Overall % | Phase | Summary |
+|---|---|---|---|
+| 2026-12-11 | 5% | 0 | Project skeleton, docs moved into `docs/`, logs created, Git repo and first push |
+
+## Teaching checkpoints (the AI owes the owner these explanations)
+- [ ] After Phase 2: how the engine works (parser, executor, flags) with one worked example
+- [ ] After Phase 3: how the screen works
+- [ ] After Phase 4: summary of the code audit (what was simplified and why)
+- [ ] At the end: `report/VIVA_QUESTIONS.md` with 20 likely teacher questions and simple answers

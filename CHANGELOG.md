@@ -1,0 +1,62 @@
+# CHANGELOG: every change the AI makes
+
+**Purpose:** the owner can see exactly what the AI did, when, why, and how it was checked. If something breaks, this file shows what changed last.
+
+**Rules**
+1. The AI adds an entry **after every change**, however small. No vague entries like "various fixes".
+2. Newest entry on top.
+3. Never edit or delete old entries; add a new entry that corrects them.
+4. Every entry names the requirement it serves (e.g. FR-6). If a change serves no requirement, the AI must justify it or not make it.
+5. Changes that affect behavior, scope or the `Sim` contract must also say whether the **owner approved** them.
+
+## Entry format
+```
+### C-001  |  2026-12-10 14:32  |  Phase 1  |  Hat: A1 Engine
+Files:       js/parser.js
+Change:      Added parsing of hex numbers (0Ah, 0x0A).
+Why:         Requirement FR-5 needs hex input.
+Tested by:   Parsed "MOV AX, 0Ah" -> value 10. Test table row 7 still passes.
+Commit:      feat: parse hex numbers (abc1234)
+Risk:        Low
+Owner approval needed? No
+Result:      DONE | REVERTED | PARTIAL
+```
+
+## Change types (tag each entry)
+`ADD` new code or file  |  `FIX` bug fix  |  `SIMPLIFY` removed or reduced code  |  `REFACTOR` restructure without behavior change  |  `DOC` documents or comments  |  `DECISION` a choice made with the owner
+
+## Owner decisions log
+A short table of every decision the owner approved. The AI adds a row each time the owner answers a question.
+
+| Date | Question asked | Owner's answer | Effect |
+|---|---|---|---|
+| 2026-12-11 | Repository name and visibility? | `8086-visual-simulator`, private until submission; commit `docs/` | Private repo created, documents tracked |
+| 2026-12-11 | Negative immediates (`MOV AX, -5`) are not in FR-5. Accept or reject? | Accept as two's-complement with a teaching note | Parser accepts a leading minus; recorded as an owner-approved amendment |
+| 2026-12-11 | No teaching error defined for memory operands such as `[BX]`. | Add one clear message | Parser rejects `[BX]` and explains that registers only are supported |
+| 2026-12-11 | Does the 1000-step limit also stop Step? | Run only; Step stays available | `Sim.run` halts at 1000; Step always works |
+| 2026-12-11 | How smart should "Did you mean ...?" be? | One-character-edit suggestion only | Small, explainable suggestion rule |
+| 2026-12-11 | `LOOP` with `CX=0` wraps to 65535 iterations on a real 8086. | Document it; no special case | Real wrap behavior, stops at the 1000-step cap |
+| 2026-12-11 | Which browsers can be claimed? | Only those actually installed and tested | Test report states exactly what was run |
+
+## Entries (newest first)
+
+### C-001  |  2026-12-11 12:07  |  Phase 0  |  Hat: A0 Lead
+Files:       `.gitignore`, `README.md`, `index.html`, `css/style.css`, `js/cpu.js`, `js/parser.js`, `js/executor.js`, `js/explain.js`, `js/examples.js`, `js/sim.js`, `js/ui.js`, `tests/tests.html`, `report/README.md`, `docs/`, `TASKS.md`, `HANDOFF.md`, `BUGS.md`, `CHANGELOG.md`, `CODE_JUSTIFICATION.md`, `PROGRESS.md`
+Change:      ADD project skeleton. Moved the ten project documents into `docs/`; created the working logs and the task, handoff and bug boards; placeholder `index.html` with the agreed script load order.
+Why:         Phase 0 exit condition in `3_AGENTS.md` section 4 and folder structure in `4_ARCHITECTURE.md` section 2; starting instructions in `9_START_PROMPT.md` section 2.
+Tested by:   Listed the folder tree and confirmed all ten documents are inside `docs/`; counted 50 lines of placeholder HTML/CSS/JS. `index.html` is not rendered in a browser yet (real screen is Phase 1).
+Commit:      chore: initial project structure
+Risk:        Low
+Owner approval needed? No (pre-approved setup; repo name and visibility confirmed 2026-12-11)
+Result:      DONE
+
+## Summary counters (the AI updates these at every phase end)
+| Phase | Changes | Fixes | Simplifications | Lines added | Lines removed |
+|---|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 50 | 0 |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
