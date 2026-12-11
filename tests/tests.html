@@ -180,6 +180,45 @@
       check("getState returns a copy", "0", String(Sim.getState().regs.AX));
     }
 
+    function runFormatTests() {
+      addSection("Number formats and signed values");
+      stateCheck("hex 0Ah", "MOV AX, 0Ah", "AX=10 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("hex 0x0A", "MOV AX, 0x0A", "AX=10 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("binary 1010b", "MOV AX, 1010b", "AX=10 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("negative -5 is two's complement", "MOV AX, -5",
+        "AX=65531 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("negative -1 in AL", "MOV AL, -1",
+        "AX=255 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+    }
+
+    function lastExplanation(source) {
+      var result = runSource(source);
+      return result.results[result.results.length - 1].explanation;
+    }
+
+    function checkExplanation(name, source, part) {
+      checkContains(name, part, lastExplanation(source));
+    }
+
+    function runExplanationTests() {
+      addSection("Explanation for every instruction");
+      checkExplanation("MOV explanation", "MOV AX, 5", "Copied 5 into AX");
+      checkExplanation("ADD explanation", "MOV AX, 5\nADD AX, 3", "Result 8 stored in AX");
+      checkExplanation("SUB explanation", "MOV AX, 5\nSUB AX, 3", "Result 2 stored in AX");
+      checkExplanation("INC explanation", "MOV AX, 5\nINC AX", "went from 5 to 6");
+      checkExplanation("DEC explanation", "MOV AX, 5\nDEC AX", "went from 5 to 4");
+      checkExplanation("CMP explanation", "MOV AX, 5\nCMP AX, 5", "They are equal");
+      checkExplanation("AND explanation", "MOV AX, 7\nAND AX, 3", "Applied AND to AX (7)");
+      checkExplanation("OR explanation", "MOV AX, 4\nOR AX, 1", "Applied OR to AX (4)");
+      checkExplanation("XOR explanation", "MOV AX, 3\nXOR AX, 1", "Applied XOR to AX (3)");
+      checkExplanation("JMP explanation", "JMP done\ndone:", 'Jumped to "done"');
+      checkExplanation("JE taken explanation", "MOV AX, 1\nCMP AX, 1\nJE done\ndone:",
+        'jump to "done" was taken');
+      checkExplanation("JNE not taken explanation", "MOV AX, 1\nCMP AX, 1\nJNE done\ndone:",
+        "jump was not taken");
+      checkExplanation("LOOP explanation", "MOV CX, 1\nagain: LOOP again", "CX reached 0");
+    }
+
     function runErrorTests() {
       addSection("Parser errors (2_REQUIREMENTS.md section 5)");
       check("Unknown instruction with hint",
@@ -223,6 +262,8 @@
       runTableTests();
       runArithmeticTests();
       runJumpTests();
+      runFormatTests();
+      runExplanationTests();
       runStepTests();
       runLimitTests();
       runErrorTests();
