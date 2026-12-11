@@ -1,5 +1,11 @@
 # HANDOFF (newest first)
 
+## [2026-12-11 12:20] A1 -> A2
+Subject: Parser is ready; build the static screen
+Details: `Parser.parse(text)` returns `{ ok, program, labels }` or `{ ok:false, errors:[{line, message}] }` exactly as in `4_ARCHITECTURE.md` section 4. Register widths come from `Cpu`.
+Needs: Full layout from `5_DESIGN.md` with fake data; keep `id` hooks stable for Phase 3 wiring.
+Status: DONE
+
 ## [2026-12-11 12:07] A0 -> A1
 Subject: Phase 0 complete; start the parser
 Details: Folder structure, docs/, logs and Git repo are ready. The Sim contract is unchanged (`4_ARCHITECTURE.md` section 5).

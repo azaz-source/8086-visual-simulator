@@ -40,6 +40,16 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
+### C-002  |  2026-12-11 12:19  |  Phase 1  |  Hat: A1 Engine
+Files:       `js/cpu.js`, `js/parser.js`
+Change:      ADD register metadata (12 names, 8/16-bit widths) and the full MVP parser: 13 instructions, labels (including label-only lines and forward jumps), `;` comments, decimal/hex/binary numbers, signed immediates, line-numbered teaching errors, one-edit "Did you mean" hint.
+Why:         FR-4, FR-5 and FR-18; Phase 1 parser task in `3_AGENTS.md` section 4.
+Tested by:   26 parser checks run with Node (harness kept outside the repo): valid programs, label map, all three number formats, negatives, every teaching error, error line numbers. Result 26/26 pass.
+Commit:      feat: parse the 13 MVP instructions with teaching errors
+Risk:        Low
+Owner approval needed? No (negative immediates and the memory-operand message were owner-approved 2026-12-11)
+Result:      DONE
+
 ### C-001  |  2026-12-11 12:07  |  Phase 0  |  Hat: A0 Lead
 Files:       `.gitignore`, `README.md`, `index.html`, `css/style.css`, `js/cpu.js`, `js/parser.js`, `js/executor.js`, `js/explain.js`, `js/examples.js`, `js/sim.js`, `js/ui.js`, `tests/tests.html`, `report/README.md`, `docs/`, `TASKS.md`, `HANDOFF.md`, `BUGS.md`, `CHANGELOG.md`, `CODE_JUSTIFICATION.md`, `PROGRESS.md`
 Change:      ADD project skeleton. Moved the ten project documents into `docs/`; created the working logs and the task, handoff and bug boards; placeholder `index.html` with the agreed script load order.
@@ -54,7 +64,7 @@ Result:      DONE
 | Phase | Changes | Fixes | Simplifications | Lines added | Lines removed |
 |---|---|---|---|---|---|
 | 0 | 1 | 0 | 0 | 50 | 0 |
-| 1 | | | | | |
+| 1 | 1 | 0 | 0 | 241 | 0 |
 | 2 | | | | | |
 | 3 | | | | | |
 | 4 | | | | | |
