@@ -40,7 +40,17 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
-### C-009  |  2026-12-11 14:05  |  Phase 4  |  Hat: A3 QA
+### C-010  |  2026-12-11 13:10  |  Phase 4  |  Hat: A0 Lead
+Files:       `CODE_JUSTIFICATION.md`, `CHANGELOG.md`, `TASKS.md`, `HANDOFF.md`, `BUGS.md`, `PROGRESS.md`
+Change:      DOC: recorded the full seven-question audit (summary table, one table per file for 10 files and 97 functions, comment audit, complexity limits, the three simplifications and a student-level paragraph per file); logged C-006 to C-009, closed the three bugs, and updated the task, handoff and progress boards. Correction: the four Phase 4 entry clocks were first written 30 to 60 minutes ahead of the machine clock; they now match the real commit time (13:09).
+Why:         NFR-8, NFR-9 and NFR-10; the Phase 4 deliverable in `7_CODE_JUSTIFICATION.md` section 6.
+Tested by:   Documents only; no code changed. Final suite after all Phase 4 work: 49/49 Node engine checks, 62/62 test-page checks and 80/80 UI checks in both Chrome and Edge, zero console errors.
+Commit:      docs: record the Phase 4 audit (6045867), then docs: correct the Phase 4 audit times
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-009  |  2026-12-11 13:09  |  Phase 4  |  Hat: A3 QA
 Files:       `tests/tests.html`
 Change:      ADD 18 permanent checks: decimal/hex/binary parsing, the owner-approved negative immediates (`MOV AX, -5`, `MOV AL, -1`) and one explanation check for every one of the 13 instructions.
 Why:         FR-5 and FR-17; the Phase 2 CMP wording bug showed that text needs tests too; NFR-7 and NFR-9.
@@ -50,7 +60,7 @@ Risk:        Low
 Owner approval needed? No
 Result:      DONE
 
-### C-008  |  2026-12-11 14:02  |  Phase 4  |  Hat: A2 UI
+### C-008  |  2026-12-11 13:09  |  Phase 4  |  Hat: A2 UI
 Files:       `css/style.css`
 Change:      FIX three contrast failures found by the audit: the flag green `#2E9E5B` became `#2A7F4B` (white text 3.41:1 -> 4.96:1), the error red `#D64545` became `#CC4040` (4.38:1 -> 4.80:1 on white) and the gutter numbers now use the muted colour (2.50:1 -> 6.46:1). Layout, sizes and behaviour are unchanged.
 Why:         Design accessibility rules in `5_DESIGN.md`; FR-13, FR-14, FR-18 and NFR-6. Line numbers and error text are text, so they must reach 4.5:1.
@@ -60,7 +70,7 @@ Risk:        Low
 Owner approval needed? No
 Result:      DONE
 
-### C-007  |  2026-12-11 13:50  |  Phase 4  |  Hat: A2 UI (with A4 Content comments)
+### C-007  |  2026-12-11 13:09  |  Phase 4  |  Hat: A2 UI (with A4 Content comments)
 Files:       `js/ui.js`, `js/explain.js`, `js/examples.js`
 Change:      SIMPLIFY and DOC: added `ensureLoaded()` to replace the two identical `dirty or not loaded -> loadFromEditor()` blocks in Step and Run; inlined the single-use `setStepCount()`; merged two one-line declarations; removed 15 blank lines so the file stays at exactly 300. Added the missing one-line "why" comments above every function in these files.
 Why:         NFR-7 (no duplicated logic), NFR-8 and NFR-10 (comments explain why); `3_AGENTS.md` coding rule 4. The audit found these functions documented themselves poorly.
@@ -70,7 +80,7 @@ Risk:        Low
 Owner approval needed? No
 Result:      DONE
 
-### C-006  |  2026-12-11 13:35  |  Phase 4  |  Hat: A1 Engine
+### C-006  |  2026-12-11 13:09  |  Phase 4  |  Hat: A1 Engine
 Files:       `js/cpu.js`, `js/parser.js`, `js/executor.js`, `js/sim.js`
 Change:      SIMPLIFY: the parser and executor each had their own `maskOf()`; both now call one `Cpu.maskOf()`. Added `Sim.guard()` so Step and Run share the same "no program loaded" and "step limit" checks and wording instead of repeating them. Added the missing one-line comments above the touched functions.
 Why:         NFR-7 (no duplicated logic), NFR-8 and NFR-10; FR-5, FR-6 and FR-7. The audit rules require merges when the same logic appears twice.
@@ -137,6 +147,6 @@ Result:      DONE
 | 1 | 2 | 0 | 0 | 701 | 0 |
 | 2 | 1 | 1 | 0 | 691 | 0 |
 | 3 | 1 | 2 | 0 | 203 | 70 |
-| 4 | 4 | 1 | 2 | 121 | 55 |
+| 4 | 5 | 1 | 2 | 121 | 55 |
 | 5 | | | | | |
 | 6 | | | | | |

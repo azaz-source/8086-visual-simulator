@@ -1,6 +1,6 @@
 # HANDOFF (newest first)
 
-## [2026-12-11 14:10] A3 -> A0
+## [2026-12-11 13:10] A3 -> A0
 Subject: Phase 4 is green; audit complete, 8 code lines saved
 Details: Chrome and Edge both pass 62/62 test-page checks and 80/80 UI checks; 49/49 Node engine checks also pass. The seven-question audit of 10 files and 97 functions is in `CODE_JUSTIFICATION.md`. Three duplicate abstractions were removed (`Parser.maskOf`, `Executor.maskOf`, `ui.setStepCount`), two duplicate blocks were merged (`Sim.guard`, `ui.ensureLoaded`), and three contrast failures were fixed. No function over 24 lines, no file over 300 lines, max control nesting 2. Firefox is not installed, so it is not claimed.
 Needs: A0 to update `PROGRESS.md`, commit the four code changes and the docs, push, and tag `phase-4`. Phase 5 starts after the owner answers the report-format question.
