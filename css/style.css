@@ -110,6 +110,7 @@ button, select, textarea { font: inherit; }
 }
 .gutter-line { position: relative; padding-right: 6px; }
 .gutter-line.current { color: var(--accent); font-weight: 700; }
+.gutter-line.error { color: var(--error); font-weight: 700; }
 .gutter-line.current::before {
   content: "►";
   position: absolute;
@@ -127,6 +128,7 @@ button, select, textarea { font: inherit; }
   background: rgba(255, 233, 168, 0.6);
   pointer-events: none;
 }
+.line-highlight.error { background: rgba(214, 69, 69, 0.18); }
 
 #source {
   position: relative;

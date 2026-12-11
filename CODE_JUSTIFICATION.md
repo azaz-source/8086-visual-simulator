@@ -116,3 +116,4 @@ Complexity limits: PASS / FAIL (details)
 |---|---|---|
 | 0 | 2026-12-11 | No code yet; skeleton only. First audit at the end of Phase 1. |
 | 2 | 2026-12-11 | Interim limit check: every file under 300 lines, functions under 25 lines after splitting the test page, one unused export removed. Full seven-question audit stays the main task of Phase 4. |
+| 3 | 2026-12-11 | Interim wiring audit: `js/ui.js` rebuilt from 149 to 300 lines (26 functions; longest `loadFromEditor`, 24 lines; max control nesting 3). Removed the unused public export and the unused module global. A browser test caught a wrong element-id cache; fixed. All limits pass. Full seven-question audit stays Phase 4. |

@@ -40,6 +40,16 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
+### C-005  |  2026-12-11 12:38  |  Phase 3  |  Hat: A2 UI (with A3 UI checks in the same phase commit)
+Files:       `js/ui.js`, `css/style.css`
+Change:      ADD the screen-to-engine wiring: load example 0 on start; Step, Run and Reset handlers; Space/Enter shortcut; example picker; register and flag rendering with change flashes; current-line marker; explanation and red error bar; reload-from-editor after any edit; empty-code and finished/error button states. The file is now a private IIFE, so the unused public export was removed. Also added the two CSS rules for the red error marker. Correction to C-003: a proper recount shows `style.css` was 264 lines at that commit (266 now), not 245; both are under the 300-line limit and the design did not change.
+Why:         Phase 3 in `3_AGENTS.md` section 4; FR-2, FR-3, FR-10 to FR-16, FR-18; button-state table and interaction rules in `5_DESIGN.md` sections 3 and 4.
+Tested by:   Chrome headless through DevTools at 1280x800 and 360x740: 80 UI checks pass, zero console errors, no horizontal overflow; desktop order is editor/side/explain/controls and mobile order is controls/editor/side/explain. Covered: every button state, all four examples (final AX = 8, 1, 5, 15), the parser error bar with line marker, Reset after an error, the 1000-step limit, Space to step, empty code, and live register/flag/half-register updates. Re-ran the 44/44 test page and the 49/49 Node engine checks after the UI changes. The browser test caught a real bug during development: the element cache used camelCase keys instead of the hyphenated ids, so nothing rendered; fixed before this commit.
+Commit:      feat: connect the screen to the simulator engine
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
 ### C-004  |  2026-12-11 12:24  |  Phase 2  |  Hat: A1 Engine (with A4 Content and A3 QA in the same phase commit)
 Files:       `js/cpu.js`, `js/executor.js`, `js/sim.js`, `js/explain.js`, `js/examples.js`, `tests/tests.html`
 Change:      ADD CPU state helpers (8-bit registers as views of AX-DX), the executor for all 13 instructions with the exact flag rules, the `Sim` API, explanation templates with real values, the four example programs, and a permanent in-browser test suite. Removed one unused `REG_BITS` export and one unused test field after review.
@@ -86,7 +96,7 @@ Result:      DONE
 | 0 | 1 | 0 | 0 | 50 | 0 |
 | 1 | 2 | 0 | 0 | 701 | 0 |
 | 2 | 1 | 1 | 0 | 691 | 0 |
-| 3 | | | | | |
+| 3 | 1 | 2 | 0 | 203 | 70 |
 | 4 | | | | | |
 | 5 | | | | | |
 | 6 | | | | | |
