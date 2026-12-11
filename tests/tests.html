@@ -2,10 +2,235 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>8086 Simulator tests</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F5F7FA; color: #1F2933; font-family: "Segoe UI", Arial, sans-serif; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { margin: 0 0 16px; }
+    #summary { font-size: 18px; font-weight: 700; }
+    #summary.pass { color: #2E9E5B; }
+    #summary.fail { color: #D64545; }
+    table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #D9DEE5; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #E4E8EE; text-align: left; vertical-align: top; font-size: 14px; }
+    th { background: #FFFFFF; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #7B8794; }
+    tr.section td { background: #EEF2F7; font-weight: 700; }
+    tr.pass td.result { color: #2E9E5B; font-weight: 700; }
+    tr.fail td.result { color: #D64545; font-weight: 700; }
+    td.num { width: 32px; color: #7B8794; }
+    td.result { width: 64px; }
+  </style>
 </head>
 <body>
-  <h1>Test runner</h1>
-  <p>Setup complete. The test table is added in Phase 1 and the engine tests in Phase 2.</p>
+  <h1>8086 Simulator tests</h1>
+  <p><a href="../index.html">Back to the simulator</a></p>
+  <p id="summary">Running...</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <!-- Engine scripts only; the test page does not load ui.js. -->
+  <script src="../js/cpu.js"></script>
+  <script src="../js/parser.js"></script>
+  <script src="../js/executor.js"></script>
+  <script src="../js/explain.js"></script>
+  <script src="../js/examples.js"></script>
+  <script src="../js/sim.js"></script>
+  <script>
+    var passCount = 0;
+    var totalCount = 0;
+    var rows = document.getElementById("rows");
+
+    function cell(text, className) {
+      var td = document.createElement("td");
+      td.textContent = text;
+      if (className) td.className = className;
+      return td;
+    }
+
+    function addRow(name, expected, actual, ok) {
+      totalCount += 1;
+      if (ok) passCount += 1;
+      var tr = document.createElement("tr");
+      tr.className = ok ? "pass" : "fail";
+      tr.appendChild(cell(String(totalCount), "num"));
+      tr.appendChild(cell(name));
+      tr.appendChild(cell(expected));
+      tr.appendChild(cell(actual));
+      tr.appendChild(cell(ok ? "PASS" : "FAIL", "result"));
+      rows.appendChild(tr);
+    }
+
+    function addSection(title) {
+      var tr = document.createElement("tr");
+      tr.className = "section";
+      var td = document.createElement("td");
+      td.colSpan = 5;
+      td.textContent = title;
+      tr.appendChild(td);
+      rows.appendChild(tr);
+    }
+
+    function check(name, expected, actual) {
+      addRow(name, String(expected), String(actual), String(expected) === String(actual));
+    }
+
+    function checkContains(name, part, actual) {
+      addRow(name, "contains: " + part, actual, String(actual).indexOf(part) !== -1);
+    }
+
+    function describe(state) {
+      return "AX=" + state.regs.AX + " BX=" + state.regs.BX + " CX=" + state.regs.CX + " DX=" + state.regs.DX +
+        " ZF=" + state.flags.ZF + " CF=" + state.flags.CF + " SF=" + state.flags.SF + " OF=" + state.flags.OF;
+    }
+
+    function runSource(source, limit) {
+      var loaded = Sim.load(source);
+      if (!loaded.ok) return { state: Sim.getState(), results: [] };
+      var results = Sim.run(limit);
+      return { state: Sim.getState(), results: results };
+    }
+
+    function stateCheck(name, source, expected) {
+      check(name, expected, describe(runSource(source).state));
+    }
+
+    function runTableTests() {
+      addSection("Flag test table (2_REQUIREMENTS.md section 4)");
+      stateCheck("MOV AX,5 / ADD AX,3", "MOV AX, 5\nADD AX, 3",
+        "AX=8 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("255+1 wraps in AL", "MOV AL, 255\nADD AL, 1",
+        "AX=0 BX=0 CX=0 DX=0 ZF=1 CF=1 SF=0 OF=0");
+      stateCheck("127+1 signed overflow", "MOV AL, 127\nADD AL, 1",
+        "AX=128 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=1 OF=1");
+      stateCheck("3-5 borrows", "MOV AX, 3\nSUB AX, 5",
+        "AX=65534 BX=0 CX=0 DX=0 ZF=0 CF=1 SF=1 OF=0");
+      stateCheck("CMP keeps AX and sets flags", "MOV AX, 5\nCMP AX, 5",
+        "AX=5 BX=0 CX=0 DX=0 ZF=1 CF=0 SF=0 OF=0");
+      stateCheck("INC leaves CF alone", "MOV AL, 255\nADD AL, 1\nINC AL",
+        "AX=1 BX=0 CX=0 DX=0 ZF=0 CF=1 SF=0 OF=0");
+      stateCheck("AND masks bits", "MOV AX, 0F0Fh\nAND AX, 00FFh",
+        "AX=15 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+      stateCheck("XOR AX,AX clears AX", "MOV AX, 7\nXOR AX, AX",
+        "AX=0 BX=0 CX=0 DX=0 ZF=1 CF=0 SF=0 OF=0");
+      stateCheck("LOOP runs three times", "MOV CX, 3\nMOV AX, 0\nagain: INC AX\nLOOP again",
+        "AX=3 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+    }
+
+    function runArithmeticTests() {
+      addSection("Extra engine checks");
+      stateCheck("INC 127 overflows", "MOV AL, 127\nINC AL",
+        "AX=128 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=1 OF=1");
+      stateCheck("DEC 0 wraps", "MOV AL, 0\nDEC AL",
+        "AX=255 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=1 OF=0");
+      stateCheck("DEC 128 overflows", "MOV AL, 128\nDEC AL",
+        "AX=127 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=1");
+      stateCheck("OR 0 sets ZF and clears CF/OF", "MOV AX, 0\nOR AX, 0",
+        "AX=0 BX=0 CX=0 DX=0 ZF=1 CF=0 SF=0 OF=0");
+      stateCheck("8-bit halves share AX", "MOV AX, 0x1234\nMOV AL, 0xFF\nMOV AH, 0xAB",
+        "AX=44031 BX=0 CX=0 DX=0 ZF=0 CF=0 SF=0 OF=0");
+    }
+
+    function runJumpTests() {
+      var je = runSource("MOV AX, 5\nMOV BX, 5\nCMP AX, BX\nJE equal\nMOV AX, 0\nJMP done\nequal: MOV AX, 1\ndone:");
+      check("JE taken when equal", "AX=1", "AX=" + je.state.regs.AX);
+      var notJe = runSource("MOV AX, 5\nMOV BX, 4\nCMP AX, BX\nJE equal\nMOV AX, 0\nJMP done\nequal: MOV AX, 1\ndone:");
+      check("JE not taken when different", "AX=0", "AX=" + notJe.state.regs.AX);
+      var jne = runSource("MOV AX, 5\nMOV BX, 4\nCMP AX, BX\nJNE diff\nMOV AX, 9\nJMP done\ndiff: MOV AX, 7\ndone:");
+      check("JNE taken when different", "AX=7", "AX=" + jne.state.regs.AX);
+    }
+
+    function runStepTests() {
+      Sim.load("MOV AX, 5\nADD AX, 3\nMOV BX, AX");
+      var step1 = Sim.step();
+      check("Step runs one line", "line=1 next=2", "line=" + step1.line + " next=" + step1.nextLine);
+      var step2 = Sim.step();
+      check("Step reports AX change", "5->8", step2.changes.regs.AX.from + "->" + step2.changes.regs.AX.to);
+      var step3 = Sim.step();
+      check("Last step finishes", "finished", step3.finished ? "finished" : "not finished");
+      var step4 = Sim.step();
+      check("Step after the end is an error", "error", step4.ok ? "no error" : "error");
+
+      Sim.load("MOV AX, 5\nMOV BX, 3\nADD AX, BX");
+      Sim.step();
+      Sim.step();
+      var addStep = Sim.step();
+      check("Explanation uses real values", "Added BX (3) to AX (5). Result 8 stored in AX.",
+        addStep.explanation);
+
+      Sim.reset();
+      check("Reset zeroes registers", "0", String(Sim.getState().regs.AX));
+      check("Reset keeps the program", "3", String(Sim.getProgram().length));
+      Sim.step();
+      check("Step works after reset", "5", String(Sim.getState().regs.AX));
+    }
+
+    function runLimitTests() {
+      var limited = runSource("again: JMP again");
+      check("1000-step limit adds one error row", "1001", String(limited.results.length));
+      check("1000-step limit message",
+        "Stopped after 1000 steps. Your program may be in an infinite loop.",
+        limited.results[limited.results.length - 1].error.message);
+      check("Limit sets halted", "true", String(Sim.getState().halted));
+      var copy = Sim.getState();
+      copy.regs.AX = 999;
+      check("getState returns a copy", "0", String(Sim.getState().regs.AX));
+    }
+
+    function runErrorTests() {
+      addSection("Parser errors (2_REQUIREMENTS.md section 5)");
+      check("Unknown instruction with hint",
+        '"MOVE" is not an instruction I know. Did you mean MOV?',
+        parseError("MOVE AX, 5"));
+      check("Wrong operand count", "ADD needs two operands, like ADD AX, BX.", parseError("ADD AX"));
+      check("Unknown register", '"AY" is not a register. Try AX, BX, CX or DX.', parseError("MOV AY, 5"));
+      check("Size mismatch", "AL is 8-bit but BX is 16-bit. Both must be the same size.", parseError("MOV AL, BX"));
+      check("Value too big", "300 does not fit in AL (max 255). Use AX instead.", parseError("MOV AL, 300"));
+      check("Missing label", 'Label "nowhere" was never defined.', parseError("JMP nowhere"));
+      checkContains("Memory operand", "Memory operands like [BX] are not supported yet.", parseError("MOV AX, [BX]"));
+    }
+
+    function parseError(source) {
+      var loaded = Sim.load(source);
+      if (loaded.ok) return "(no error)";
+      return loaded.errors[0].message;
+    }
+
+    function runExampleTests() {
+      addSection("Example programs");
+      var expected = ["8", "1", "5", "15"];
+      Examples.programs.forEach(function (example, index) {
+        var result = runSource(example.source);
+        var last = result.results[result.results.length - 1];
+        var failed = last === undefined || last.error !== null;
+        check(example.name + " runs without error", "true", String(!failed));
+        check(example.name + " final AX", expected[index], String(result.state.regs.AX));
+      });
+    }
+
+    function showSummary() {
+      var summary = document.getElementById("summary");
+      var ok = passCount === totalCount;
+      summary.className = ok ? "pass" : "fail";
+      summary.textContent = passCount + " / " + totalCount + " checks passed" + (ok ? " - ALL GOOD" : " - FAILURES");
+      document.title = (ok ? "PASS " : "FAIL ") + passCount + "/" + totalCount + " - 8086 Simulator tests";
+    }
+
+    function runAll() {
+      runTableTests();
+      runArithmeticTests();
+      runJumpTests();
+      runStepTests();
+      runLimitTests();
+      runErrorTests();
+      runExampleTests();
+      showSummary();
+    }
+
+    document.addEventListener("DOMContentLoaded", runAll);
+  </script>
 </body>
 </html>

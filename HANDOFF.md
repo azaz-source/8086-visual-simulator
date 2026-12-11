@@ -1,5 +1,11 @@
 # HANDOFF (newest first)
 
+## [2026-12-11 12:24] A3 -> A2
+Subject: Engine and 44 browser checks are green
+Details: `Sim` matches the contract. `StepResult.changes` lists only changed registers/flags; `nextLine` is null when finished; `Sim.run` returns the step list with a final error row when the 1000-step cap is hit.
+Needs: Wire Step, Run, Reset and the example picker per the button-state table in `5_DESIGN.md`.
+Status: DONE
+
 ## [2026-12-11 12:16] A2 -> A1
 Subject: Screen hooks are ready for Phase 2
 Details: Stable ids: `source`, `gutter`, `line-highlight`, `register-grid`, `flag-row`, `explanation-panel`, `btn-step`, `btn-run`, `btn-reset`, `example-select`, `step-count`. `UI` exposes `renderRegisters`, `renderFlags`, `setLine`, `setExplanation`, `setError`, `setStepCount`.

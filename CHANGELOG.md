@@ -40,6 +40,16 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
+### C-004  |  2026-12-11 12:24  |  Phase 2  |  Hat: A1 Engine (with A4 Content and A3 QA in the same phase commit)
+Files:       `js/cpu.js`, `js/executor.js`, `js/sim.js`, `js/explain.js`, `js/examples.js`, `tests/tests.html`
+Change:      ADD CPU state helpers (8-bit registers as views of AX-DX), the executor for all 13 instructions with the exact flag rules, the `Sim` API, explanation templates with real values, the four example programs, and a permanent in-browser test suite. Removed one unused `REG_BITS` export and one unused test field after review.
+Why:         Phase 2 in `3_AGENTS.md` section 4; FR-6 to FR-9, FR-17, FR-18; the flag table in `2_REQUIREMENTS.md` section 3.
+Tested by:   49 Node engine checks pass (every test-table row, jumps, LOOP, limit, reset, explanations, examples). `tests/tests.html` then run in Chrome through DevTools: 44/44 checks pass, zero console errors. The tests caught one real bug: the CMP explanation read ZF from before the subtraction; fixed before this commit.
+Commit:      feat: add the engine, explanations, examples and test suite
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
 ### C-003  |  2026-12-11 12:16  |  Phase 1  |  Hat: A2 UI
 Files:       `index.html`, `css/style.css`, `js/ui.js`
 Change:      ADD the full static screen from `5_DESIGN.md`: header with example picker, code editor with synced line gutter, current-line highlight, four register cards with 8-bit halves, four flag boxes, explanation bar, controls and step counter; stacks in the required order under 700 px. Controls and the example picker stay disabled until Phase 3 wiring. (Also corrected the C-002 timestamp to the actual time; no content changed.)
@@ -75,7 +85,7 @@ Result:      DONE
 |---|---|---|---|---|---|
 | 0 | 1 | 0 | 0 | 50 | 0 |
 | 1 | 2 | 0 | 0 | 701 | 0 |
-| 2 | | | | | |
+| 2 | 1 | 1 | 0 | 691 | 0 |
 | 3 | | | | | |
 | 4 | | | | | |
 | 5 | | | | | |

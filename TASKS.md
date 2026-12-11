@@ -1,19 +1,15 @@
 # TASKS
 
 ## TODO
-- [ ] P1 A1: `js/parser.js` — 13 instructions, labels, comments, decimal/hex/binary numbers (FR-4, FR-5), teaching errors with line numbers (FR-18)
-- [ ] P1 A2: static screen (`index.html`, `css/style.css`) matching `5_DESIGN.md`, fed by fake data
-- [ ] P1 A3: `tests/tests.html` skeleton ready to run the `2_REQUIREMENTS.md` section 4 table
-- [ ] P2 A1: `js/cpu.js` state, `js/executor.js`, `js/sim.js`; all 9 test-table rows pass (25%)
-- [ ] P2 A4: `js/explain.js` templates and the four example programs (with Phase 2)
-- [ ] P2 A3: `tests/tests.html` runs the test table and parser error cases
+- [ ] P3 A3: retest the full table and error messages after the UI is wired
 
-Phase 2 to 6 tasks are added when each phase starts, so the board stays small.
+Phase 4 to 6 tasks are added when each phase starts, so the board stays small.
 
 ## DOING
-- *(nothing — Phase 2 starts next)*
+- [ ] P3 A2: connect the screen to `Sim` (Step, Run, Reset, button states, highlights, example picker)
 
 ## DONE
+- [x] P2 A1/A4/A3: CPU state, executor and flags, `Sim` API, explanations, four examples, `tests/tests.html` — 44/44 browser checks and 49/49 Node checks pass
 - [x] P1 A2: static screen (`index.html`, `css/style.css`, `js/ui.js`) matching `5_DESIGN.md` — 1280 px and 360 px checked, no console errors
 - [x] P1 A1: `js/cpu.js` register metadata and `js/parser.js` (13 instructions, labels, numbers, teaching errors) — 26/26 parser checks pass
 - [x] P0 A0: folder structure (`4_ARCHITECTURE.md` section 2)
