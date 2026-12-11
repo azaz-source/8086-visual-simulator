@@ -7,10 +7,59 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
+  <header class="app-header">
     <h1>8086 Visual Simulator</h1>
-    <p>Setup complete. The simulator screen is built in Phase 1.</p>
+    <label class="example-picker" for="example-select">
+      <span>Example</span>
+      <select id="example-select" disabled>
+        <option value="0">Add two numbers</option>
+        <option value="1">Compare values</option>
+        <option value="2">Countdown loop</option>
+        <option value="3">Sum 1 to 5</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel" aria-label="Code editor">
+      <h2 class="panel-title">Code</h2>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-area">
+          <div class="line-highlight" id="line-highlight"></div>
+          <textarea id="source" wrap="off" spellcheck="false" aria-label="Assembly source code">MOV AX, 5
+MOV BX, 3
+ADD AX, BX</textarea>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel registers-panel" aria-label="Registers">
+        <h2 class="panel-title">Registers</h2>
+        <div class="register-grid" id="register-grid"></div>
+      </section>
+
+      <section class="panel flags-panel" aria-label="Flags">
+        <h2 class="panel-title">Flags</h2>
+        <div class="flag-row" id="flag-row"></div>
+      </section>
+    </aside>
+
+    <section class="panel explanation-panel" id="explanation-panel" aria-live="polite">
+      <strong id="explanation-op">MOV BX, 3</strong>
+      <span class="explanation-text" id="explanation-text">Copied 3 into BX. BX is now 3.</span>
+    </section>
+
+    <section class="controls" aria-label="Simulator controls">
+      <button type="button" id="btn-step" disabled>Step</button>
+      <button type="button" id="btn-run" disabled>Run</button>
+      <button type="button" id="btn-reset" class="secondary" disabled>Reset</button>
+      <span class="step-count">Steps: <span id="step-count">2</span></span>
+    </section>
   </main>
+
+  <noscript><p class="noscript">This simulator needs JavaScript enabled.</p></noscript>
 
   <!-- Load order matters: see 4_ARCHITECTURE.md section 2. -->
   <script src="js/cpu.js"></script>

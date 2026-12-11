@@ -1,5 +1,17 @@
 # HANDOFF (newest first)
 
+## [2026-12-11 12:16] A2 -> A1
+Subject: Screen hooks are ready for Phase 2
+Details: Stable ids: `source`, `gutter`, `line-highlight`, `register-grid`, `flag-row`, `explanation-panel`, `btn-step`, `btn-run`, `btn-reset`, `example-select`, `step-count`. `UI` exposes `renderRegisters`, `renderFlags`, `setLine`, `setExplanation`, `setError`, `setStepCount`.
+Needs: `Cpu.createState`, `Executor.execute` and the `Sim` API; UI wiring comes in Phase 3.
+Status: DONE
+
+## [2026-12-11 12:16] A2 -> A4
+Subject: Text slots on the screen
+Details: The explanation bar shows a bold instruction plus one sentence; `UI.setError(line, message)` switches it to the red error style.
+Needs: Explanation templates from `5_DESIGN.md` section 7 and the four examples named in the dropdown.
+Status: FYI
+
 ## [2026-12-11 12:20] A1 -> A2
 Subject: Parser is ready; build the static screen
 Details: `Parser.parse(text)` returns `{ ok, program, labels }` or `{ ok:false, errors:[{line, message}] }` exactly as in `4_ARCHITECTURE.md` section 4. Register widths come from `Cpu`.

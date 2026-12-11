@@ -40,7 +40,17 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
-### C-002  |  2026-12-11 12:19  |  Phase 1  |  Hat: A1 Engine
+### C-003  |  2026-12-11 12:16  |  Phase 1  |  Hat: A2 UI
+Files:       `index.html`, `css/style.css`, `js/ui.js`
+Change:      ADD the full static screen from `5_DESIGN.md`: header with example picker, code editor with synced line gutter, current-line highlight, four register cards with 8-bit halves, four flag boxes, explanation bar, controls and step counter; stacks in the required order under 700 px. Controls and the example picker stay disabled until Phase 3 wiring. (Also corrected the C-002 timestamp to the actual time; no content changed.)
+Why:         Phase 1 A2 task in `3_AGENTS.md` section 4; FR-2, FR-12, FR-13, FR-14 and NFR-6.
+Tested by:   Chrome headless through the DevTools protocol at 1280x800 and 360x740: `scrollWidth` equals the viewport at 360 (no sideways scroll), 3 gutter lines, current line 3, AX/AL and step values rendered by JS, zero console errors; screenshots inspected. CSS compacted to 245 lines to meet the NFR-7 file limit.
+Commit:      feat: build the static simulator screen
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-002  |  2026-12-11 12:12  |  Phase 1  |  Hat: A1 Engine
 Files:       `js/cpu.js`, `js/parser.js`
 Change:      ADD register metadata (12 names, 8/16-bit widths) and the full MVP parser: 13 instructions, labels (including label-only lines and forward jumps), `;` comments, decimal/hex/binary numbers, signed immediates, line-numbered teaching errors, one-edit "Did you mean" hint.
 Why:         FR-4, FR-5 and FR-18; Phase 1 parser task in `3_AGENTS.md` section 4.
@@ -64,7 +74,7 @@ Result:      DONE
 | Phase | Changes | Fixes | Simplifications | Lines added | Lines removed |
 |---|---|---|---|---|---|
 | 0 | 1 | 0 | 0 | 50 | 0 |
-| 1 | 1 | 0 | 0 | 241 | 0 |
+| 1 | 2 | 0 | 0 | 701 | 0 |
 | 2 | | | | | |
 | 3 | | | | | |
 | 4 | | | | | |
