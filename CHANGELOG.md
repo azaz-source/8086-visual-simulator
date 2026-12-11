@@ -40,6 +40,46 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
+### C-009  |  2026-12-11 14:05  |  Phase 4  |  Hat: A3 QA
+Files:       `tests/tests.html`
+Change:      ADD 18 permanent checks: decimal/hex/binary parsing, the owner-approved negative immediates (`MOV AX, -5`, `MOV AL, -1`) and one explanation check for every one of the 13 instructions.
+Why:         FR-5 and FR-17; the Phase 2 CMP wording bug showed that text needs tests too; NFR-7 and NFR-9.
+Tested by:   The expanded page run in Chrome and Edge: 62/62 checks pass in both, zero console errors. The 49 Node engine checks still pass.
+Commit:      test: cover number formats and every explanation
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-008  |  2026-12-11 14:02  |  Phase 4  |  Hat: A2 UI
+Files:       `css/style.css`
+Change:      FIX three contrast failures found by the audit: the flag green `#2E9E5B` became `#2A7F4B` (white text 3.41:1 -> 4.96:1), the error red `#D64545` became `#CC4040` (4.38:1 -> 4.80:1 on white) and the gutter numbers now use the muted colour (2.50:1 -> 6.46:1). Layout, sizes and behaviour are unchanged.
+Why:         Design accessibility rules in `5_DESIGN.md`; FR-13, FR-14, FR-18 and NFR-6. Line numbers and error text are text, so they must reach 4.5:1.
+Tested by:   Recomputed the WCAG contrast ratios; re-ran 80/80 UI checks and 62/62 test-page checks in Chrome and Edge, zero console errors, no horizontal overflow at 1280x800 or 360x740.
+Commit:      fix: raise text contrast to 4.5:1
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-007  |  2026-12-11 13:50  |  Phase 4  |  Hat: A2 UI (with A4 Content comments)
+Files:       `js/ui.js`, `js/explain.js`, `js/examples.js`
+Change:      SIMPLIFY and DOC: added `ensureLoaded()` to replace the two identical `dirty or not loaded -> loadFromEditor()` blocks in Step and Run; inlined the single-use `setStepCount()`; merged two one-line declarations; removed 15 blank lines so the file stays at exactly 300. Added the missing one-line "why" comments above every function in these files.
+Why:         NFR-7 (no duplicated logic), NFR-8 and NFR-10 (comments explain why); `3_AGENTS.md` coding rule 4. The audit found these functions documented themselves poorly.
+Tested by:   Chrome and Edge: 80/80 UI checks and 62/62 test-page checks pass in both, zero console errors; the file is still 300 lines with a 24-line longest function.
+Commit:      refactor: simplify UI wiring and document functions
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-006  |  2026-12-11 13:35  |  Phase 4  |  Hat: A1 Engine
+Files:       `js/cpu.js`, `js/parser.js`, `js/executor.js`, `js/sim.js`
+Change:      SIMPLIFY: the parser and executor each had their own `maskOf()`; both now call one `Cpu.maskOf()`. Added `Sim.guard()` so Step and Run share the same "no program loaded" and "step limit" checks and wording instead of repeating them. Added the missing one-line comments above the touched functions.
+Why:         NFR-7 (no duplicated logic), NFR-8 and NFR-10; FR-5, FR-6 and FR-7. The audit rules require merges when the same logic appears twice.
+Tested by:   All engine tests after the merge: 49/49 Node checks, 62/62 browser checks in Chrome and Edge, 80/80 UI checks in both. No behaviour changed: every test-table row, jump, LOOP, limit and error message is unchanged.
+Commit:      refactor: remove duplicated engine helpers
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
 ### C-005  |  2026-12-11 12:38  |  Phase 3  |  Hat: A2 UI (with A3 UI checks in the same phase commit)
 Files:       `js/ui.js`, `css/style.css`
 Change:      ADD the screen-to-engine wiring: load example 0 on start; Step, Run and Reset handlers; Space/Enter shortcut; example picker; register and flag rendering with change flashes; current-line marker; explanation and red error bar; reload-from-editor after any edit; empty-code and finished/error button states. The file is now a private IIFE, so the unused public export was removed. Also added the two CSS rules for the red error marker. Correction to C-003: a proper recount shows `style.css` was 264 lines at that commit (266 now), not 245; both are under the 300-line limit and the design did not change.
@@ -97,6 +137,6 @@ Result:      DONE
 | 1 | 2 | 0 | 0 | 701 | 0 |
 | 2 | 1 | 1 | 0 | 691 | 0 |
 | 3 | 1 | 2 | 0 | 203 | 70 |
-| 4 | | | | | |
+| 4 | 4 | 1 | 2 | 121 | 55 |
 | 5 | | | | | |
 | 6 | | | | | |

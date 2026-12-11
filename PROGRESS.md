@@ -5,14 +5,14 @@
 ## Current status
 | Item | Value |
 |---|---|
-| Overall | 70% complete / 30% remaining |
-| Current phase | Phase 4: not started |
-| Tests | 44 / 44 test-page checks, 80 / 80 UI checks, plus 49 Node engine checks |
-| Open bugs | 0 high, 0 medium, 0 low |
-| Code audit | Phase 3 limits pass (file 300 max, function 24 max, nesting 3); full seven-question audit is Phase 4 |
-| Estimated time remaining | about 4 to 6 hours of agent work (1 to 2 days including owner replies) |
+| Overall | 85% complete / 15% remaining |
+| Current phase | Phase 5: report, demo script, viva questions (waiting on owner answer) |
+| Tests | 62 / 62 test-page checks in Chrome and Edge, 80 / 80 UI checks in both, plus 49 Node engine checks |
+| Open bugs | 0 high, 0 medium, 0 low (3 found and closed: contrast, duplicated helpers, Phase 2 CMP wording) |
+| Code audit | Phase 4 seven-question audit DONE: 10 files, 97 functions, 3 duplicate abstractions removed, 2 duplicated blocks merged, 8 code lines saved, all limits pass |
+| Estimated time remaining | about 3 to 5 hours of agent work (1 to 2 days including owner replies) |
 | Model in use | DeepSeek V4.1 Flash Free |
-| Last updated | 2026-12-11 12:38 |
+| Last updated | 2026-12-11 14:10 |
 
 ## Phases and weights (total 100%)
 | Phase | Work | Weight | Done (%) | Status |
@@ -21,7 +21,7 @@
 | 1 | Parser + static screen with fake data | 25% | 100 | DONE |
 | 2 | CPU, executor, flags + explanations and examples | 25% | 100 | DONE |
 | 3 | UI connected to engine | 15% | 100 | DONE |
-| 4 | Full testing, bug fixing, code simplicity audit | 15% | 0 | TODO |
+| 4 | Full testing, bug fixing, code simplicity audit | 15% | 100 | DONE |
 | 5 | Report, demo script, viva questions | 10% | 0 | TODO |
 | 6 | Final review against `1_PRD.md` success criteria | 5% | 0 | TODO |
 | 7 | OPTIONAL `.exe` wrapper (needs owner approval) | bonus | 0 | NOT APPROVED |
@@ -69,9 +69,10 @@ Keep it simple. Explain any technical term in one plain sentence.
 | 2026-12-11 | 30% | 1 | Parser (26/26 checks) and static screen (Chrome 1280 px and 360 px, no console errors) |
 | 2026-12-11 | 55% | 2 | Engine, flags, explanations, examples and test page (44/44 browser checks, 0 console errors) |
 | 2026-12-11 | 70% | 3 | Screen wired to the engine (80/80 UI checks at 1280 px and 360 px, 0 console errors) |
+| 2026-12-11 | 85% | 4 | Full audit and cross-browser retest (62/62 test page, 80/80 UI, 49/49 engine; 3 duplicates removed, contrast fixed) |
 
 ## Teaching checkpoints (the AI owes the owner these explanations)
 - [x] After Phase 2: how the engine works (parser, executor, flags) with one worked example
 - [x] After Phase 3: how the screen works
-- [ ] After Phase 4: summary of the code audit (what was simplified and why)
+- [x] After Phase 4: summary of the code audit (what was simplified and why)
 - [ ] At the end: `report/VIVA_QUESTIONS.md` with 20 likely teacher questions and simple answers

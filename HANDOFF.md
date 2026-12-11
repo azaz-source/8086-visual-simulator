@@ -1,5 +1,11 @@
 # HANDOFF (newest first)
 
+## [2026-12-11 14:10] A3 -> A0
+Subject: Phase 4 is green; audit complete, 8 code lines saved
+Details: Chrome and Edge both pass 62/62 test-page checks and 80/80 UI checks; 49/49 Node engine checks also pass. The seven-question audit of 10 files and 97 functions is in `CODE_JUSTIFICATION.md`. Three duplicate abstractions were removed (`Parser.maskOf`, `Executor.maskOf`, `ui.setStepCount`), two duplicate blocks were merged (`Sim.guard`, `ui.ensureLoaded`), and three contrast failures were fixed. No function over 24 lines, no file over 300 lines, max control nesting 2. Firefox is not installed, so it is not claimed.
+Needs: A0 to update `PROGRESS.md`, commit the four code changes and the docs, push, and tag `phase-4`. Phase 5 starts after the owner answers the report-format question.
+Status: DONE
+
 ## [2026-12-11 12:38] A2 -> A3
 Subject: Screen is wired to the engine; 80 UI checks pass
 Details: `js/ui.js` is now a private IIFE with no global export. It loads example 0 on start, reloads the editor after any edit, and keeps the button states from `5_DESIGN.md` (empty code disables all three; finished/error enables only Reset). Errors stay visible after Reset until the code is fixed. Space or Enter steps when focus is outside the editor.
