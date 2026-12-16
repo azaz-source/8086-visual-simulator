@@ -5,14 +5,14 @@
 ## Current status
 | Item | Value |
 |---|---|
-| Overall | 85% complete / 15% remaining |
-| Current phase | Phase 5: report, demo script, viva questions (waiting on owner answer) |
-| Tests | 62 / 62 test-page checks in Chrome and Edge, 80 / 80 UI checks in both, plus 49 Node engine checks |
-| Open bugs | 0 high, 0 medium, 0 low (3 found and closed: contrast, duplicated helpers, Phase 2 CMP wording) |
-| Code audit | Phase 4 seven-question audit DONE: 10 files, 97 functions, 3 duplicate abstractions removed, 2 duplicated blocks merged, 8 code lines saved, all limits pass |
-| Estimated time remaining | about 3 to 5 hours of agent work (1 to 2 days including owner replies) |
+| Overall | 95% complete / 5% remaining |
+| Current phase | Phase 6: final review against the PRD success criteria (0% of this phase done) |
+| Tests | 62/62 test-page checks and 80/80 UI checks in Chrome 158 and Edge 158, plus 49/49 Node engine checks (191 checks) |
+| Open bugs | 0 high, 0 medium, 0 low (4 found and closed: contrast, duplicated helpers, Phase 2 CMP wording, label case) |
+| Code audit | Phase 4 seven-question audit DONE (10 files, 97 functions, 8 code lines saved); final pass is the first Phase 6 task |
+| Estimated time remaining | about 1 to 2 hours of agent work plus owner review |
 | Model in use | DeepSeek V4.1 Flash Free |
-| Last updated | 2026-12-11 13:10 |
+| Last updated | 2026-12-16 07:56 |
 
 ## Phases and weights (total 100%)
 | Phase | Work | Weight | Done (%) | Status |
@@ -22,7 +22,7 @@
 | 2 | CPU, executor, flags + explanations and examples | 25% | 100 | DONE |
 | 3 | UI connected to engine | 15% | 100 | DONE |
 | 4 | Full testing, bug fixing, code simplicity audit | 15% | 100 | DONE |
-| 5 | Report, demo script, viva questions | 10% | 0 | TODO |
+| 5 | Report, demo script, viva questions | 10% | 100 | DONE |
 | 6 | Final review against `1_PRD.md` success criteria | 5% | 0 | TODO |
 | 7 | OPTIONAL `.exe` wrapper (needs owner approval) | bonus | 0 | NOT APPROVED |
 
@@ -60,7 +60,10 @@ Keep it simple. Explain any technical term in one plain sentence.
 ## Open questions for the owner
 | # | Date | Question | Options (recommended first) | Blocking? | Answer |
 |---|---|---|---|---|---|
-| 1 | 2026-12-11 | Report format, length and submission deadline for Phase 5? | Markdown + PDF export, or Markdown only; length to be confirmed | No (needed before Phase 5) | pending |
+| 1 | 2026-12-11 | Report format, length and submission deadline for Phase 5? | Markdown + PDF export, or Markdown only; length to be confirmed | No (needed before Phase 5) | Format answered 2026-12-16: Markdown + PDF, about 10 pages (delivered 12 pages). Deadline still unknown. |
+| 2 | 2026-12-16 | Exact GitHub username (or email) for Roshaan so he can be added as a collaborator? | Exact username with Write access (recommended), or email invitation | No, but needed for access | pending |
+| 3 | 2026-12-16 | Retry the Firefox test with administrator approval? | Approve the installer when asked (recommended for NFR-2), or keep the report's honest Chrome+Edge limitation | No | pending |
+| 4 | 2026-12-16 | Is the optional Phase 7 `.exe` wrapper wanted after Phase 6? | Not now (recommended: the web page is the deliverable), or yes after final approval | No | pending |
 
 ## Update history
 | Date | Overall % | Phase | Summary |
@@ -70,9 +73,10 @@ Keep it simple. Explain any technical term in one plain sentence.
 | 2026-12-11 | 55% | 2 | Engine, flags, explanations, examples and test page (44/44 browser checks, 0 console errors) |
 | 2026-12-11 | 70% | 3 | Screen wired to the engine (80/80 UI checks at 1280 px and 360 px, 0 console errors) |
 | 2026-12-11 | 85% | 4 | Full audit and cross-browser retest (62/62 test page, 80/80 UI, 49/49 engine; 3 duplicates removed, contrast fixed) |
+| 2026-12-16 | 95% | 5 | Report + 12-page PDF, demo script (verified in UI), 20 viva questions, README, CONTINUE_HERE; Firefox install blocked by admin approval |
 
 ## Teaching checkpoints (the AI owes the owner these explanations)
 - [x] After Phase 2: how the engine works (parser, executor, flags) with one worked example
 - [x] After Phase 3: how the screen works
 - [x] After Phase 4: summary of the code audit (what was simplified and why)
-- [ ] At the end: `report/VIVA_QUESTIONS.md` with 20 likely teacher questions and simple answers
+- [x] At the end: `report/VIVA_QUESTIONS.md` with 20 likely teacher questions and simple answers

@@ -1,5 +1,11 @@
 # HANDOFF (newest first)
 
+## [2026-12-16 07:56] A4 -> A0
+Subject: Report, demo and viva are done; Phase 5 ready to close
+Details: `report/REPORT.md` plus a 12-page `REPORT.pdf`, `DEMO_SCRIPT.md` (all four scenarios executed through the real UI), `VIVA_QUESTIONS.md` (20 answers) and four screenshots. README, report index and `CONTINUE_HERE.md` are written. Firefox could not be installed (administrator approval unavailable), so the report claims Chrome 158 and Edge 158 only. BUG-004 (label case) fixed.
+Needs: A0 to run the final suite, commit the phase, push and tag `phase-5`; then Phase 6 review. The owner also asked to add a contributor named Roshaan — the exact GitHub username is still needed before the invite can be sent.
+Status: DONE
+
 ## [2026-12-11 13:10] A3 -> A0
 Subject: Phase 4 is green; audit complete, 8 code lines saved
 Details: Chrome and Edge both pass 62/62 test-page checks and 80/80 UI checks; 49/49 Node engine checks also pass. The seven-question audit of 10 files and 97 functions is in `CODE_JUSTIFICATION.md`. Three duplicate abstractions were removed (`Parser.maskOf`, `Executor.maskOf`, `ui.setStepCount`), two duplicate blocks were merged (`Sim.guard`, `ui.ensureLoaded`), and three contrast failures were fixed. No function over 24 lines, no file over 300 lines, max control nesting 2. Firefox is not installed, so it is not claimed.

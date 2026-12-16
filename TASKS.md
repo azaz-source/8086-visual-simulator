@@ -1,14 +1,18 @@
 # TASKS
 
 ## TODO
-- [ ] P5 A4: write `report/REPORT.md`, `DEMO_SCRIPT.md` and `VIVA_QUESTIONS.md` (format and length waiting on owner answer)
-
-Phase 6 tasks are added when that phase starts, so the board stays small.
+- [ ] P6 A3: final audit pass before Phase 6 (comments still true, limits, no unused code) and rerun all tests
+- [ ] P6 A0: check every `1_PRD.md` success criterion against the real build; confirm the report matches; tag `v1.0`
+- [ ] P6 A0: ask the owner whether the optional Phase 7 `.exe` is wanted
 
 ## DOING
 - [ ] *(none)*
 
 ## DONE
+- [x] P5 A4: project report in Markdown + 12-page PDF, four-minute demo script, 20 viva questions, report screenshots
+- [x] P5 A3: all four demo scenarios executed in the real UI; MOVE error, ZF/JE jump and LOOP countdown verified
+- [x] P5 A0: finished README, report index, `CONTINUE_HERE.md` for the next contributor, phase logs and decisions
+- [x] P5 A3: Firefox test attempted; installer needs administrator approval, so Firefox is documented as untested, not claimed
 - [x] P4 A3: full seven-question audit of 10 files and 97 functions; 3 duplicate abstractions removed, 2 duplicated blocks merged, 42 missing function comments added — all limits pass, 8 code lines saved
 - [x] P4 A3: full retest in Chrome and Edge (Firefox not installed, so not claimed) — 62/62 test-page checks, 80/80 UI checks, 49/49 Node checks, zero console errors at 1280 px and 360 px
 - [x] P4 A2: fixed the three accessibility contrast failures found by the audit (flag green 4.96:1, error red 4.80:1, line numbers 6.46:1)

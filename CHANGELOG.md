@@ -37,8 +37,40 @@ A short table of every decision the owner approved. The AI adds a row each time 
 | 2026-12-11 | How smart should "Did you mean ...?" be? | One-character-edit suggestion only | Small, explainable suggestion rule |
 | 2026-12-11 | `LOOP` with `CX=0` wraps to 65535 iterations on a real 8086. | Document it; no special case | Real wrap behavior, stops at the 1000-step cap |
 | 2026-12-11 | Which browsers can be claimed? | Only those actually installed and tested | Test report states exactly what was run |
+| 2026-12-16 | Report format and length? | Markdown + PDF, about 10 pages | Report written in Markdown, exported to a 12-page PDF |
+| 2026-12-16 | Install Firefox to test NFR-2? | Yes | Installer requires administrator approval, which was unavailable; no Firefox result is claimed |
 
 ## Entries (newest first)
+
+### C-013  |  2026-12-16 07:55  |  Phase 5  |  Hat: A0 Lead
+Files:       `README.md`, `report/README.md`, `CONTINUE_HERE.md`, `HANDOFF.md`, `TASKS.md`, `PROGRESS.md`, `BUGS.md`, `CHANGELOG.md`
+Change:      DOC: finished the README (what it is, how to run, supported set, tests, structure, documentation, limitations), added the report folder index and a `CONTINUE_HERE.md` handoff for a second contributor or a new AI session, closed BUG-004, and updated the phase-5 boards. Records that Firefox could not be installed because the installer needs administrator approval, so no Firefox result is claimed.
+Why:         Final-delivery requirements 2, 5 and 8 in `9_START_PROMPT.md`; NFR-9; continuity if another person takes over.
+Tested by:   Documents only; no code changed. Final suite: 49/49 Node, 62/62 test page and 80/80 UI in Chrome and Edge, zero console errors.
+Commit:      docs: finish the README and record Phase 5
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-012  |  2026-12-16 07:53  |  Phase 5  |  Hat: A4 Content
+Files:       `js/examples.js`, `report/DEMO_SCRIPT.md`, `report/REPORT.md`, `BUGS.md`
+Change:      FIX the "Sum 1 to 5" example label from `addLoop:` to `addloop:` so the LOOP explanation, which normalises labels to lowercase, matches the source the student sees. The report now documents that normalisation as a limitation.
+Why:         FR-17 explanation quality; found by running the demo against the real UI.
+Tested by:   Re-ran the engine: the example still ends with AX = 15; 62/62 test page, 80/80 UI and 49/49 Node checks pass; the demo scenario was re-executed through DevTools.
+Commit:      docs: add the project report, demo script and viva questions (same commit as C-011; the label fix and the report change are one delivery)
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
+### C-011  |  2026-12-16 07:50  |  Phase 5  |  Hat: A4 Content
+Files:       `report/REPORT.md`, `report/REPORT.html`, `report/REPORT.pdf`, `report/DEMO_SCRIPT.md`, `report/VIVA_QUESTIONS.md`, `report/screenshots/`, `report/README.md`
+Change:      ADD the short project report (12 printed A4 pages) with figures, the four-minute demonstration script, 20 viva questions with answers, and a print-ready HTML and PDF generated offline from the Markdown with Chrome.
+Why:         Phase 5 in `3_AGENTS.md` section 4; final-delivery items 5, 6 and 7 in `9_START_PROMPT.md`; the report and demo criteria in `1_PRD.md` section 8.
+Tested by:   Executed all four demo scenarios in the real UI through DevTools: example 1 ends AX=8; CMP sets ZF=1 and JE jumps to line 9; LOOP takes CX 5 to 4 to 0 with AX 1 to 5; `MOVE AX, 5` shows the red bar, the hint and disabled buttons. Screenshots at 1280x800 and 360x740 were inspected. The PDF has 12 pages; the generated HTML contains no raw Markdown. Engine/page/UI suites all still pass.
+Commit:      docs: add the project report, demo script and viva questions
+Risk:        Low
+Owner approval needed? No (format and length approved 2026-12-16)
+Result:      DONE
 
 ### C-010  |  2026-12-11 13:10  |  Phase 4  |  Hat: A0 Lead
 Files:       `CODE_JUSTIFICATION.md`, `CHANGELOG.md`, `TASKS.md`, `HANDOFF.md`, `BUGS.md`, `PROGRESS.md`
@@ -148,5 +180,5 @@ Result:      DONE
 | 2 | 1 | 1 | 0 | 691 | 0 |
 | 3 | 1 | 2 | 0 | 203 | 70 |
 | 4 | 5 | 1 | 2 | 121 | 55 |
-| 5 | | | | | |
+| 5 | 3 | 1 | 0 | 1 | 1 |
 | 6 | | | | | |
