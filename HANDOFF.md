@@ -1,5 +1,11 @@
 # HANDOFF (newest first)
 
+## [2026-12-16 08:25] A3 -> A0
+Subject: Phase 6 review done; only the `v1.0` tag is left
+Details: All seven success criteria in `1_PRD.md` section 8 checked against the real build. Four examples verified end to end by both Run and Step, official flag table re-checked, page load + first Step measured at 151 ms + 1 ms, report file-map counts re-verified, PDF pages inspected. One leftover label mismatch (`LOOP addLoop`) fixed. All suites pass: 62/62 test page, 80/80 UI, 49/49 engine, 31/31 Phase 6 checks.
+Needs: A0 to ask the owner for final approval, then tag `v1.0` and push. Also still open: Roshaan's GitHub username for the collaborator invite, and whether the optional Phase 7 `.exe` is wanted.
+Status: DONE
+
 ## [2026-12-16 07:56] A4 -> A0
 Subject: Report, demo and viva are done; Phase 5 ready to close
 Details: `report/REPORT.md` plus a 12-page `REPORT.pdf`, `DEMO_SCRIPT.md` (all four scenarios executed through the real UI), `VIVA_QUESTIONS.md` (20 answers) and four screenshots. README, report index and `CONTINUE_HERE.md` are written. Firefox could not be installed (administrator approval unavailable), so the report claims Chrome 158 and Edge 158 only. BUG-004 (label case) fixed.

@@ -1,14 +1,16 @@
 # TASKS
 
 ## TODO
-- [ ] P6 A3: final audit pass before Phase 6 (comments still true, limits, no unused code) and rerun all tests
-- [ ] P6 A0: check every `1_PRD.md` success criterion against the real build; confirm the report matches; tag `v1.0`
-- [ ] P6 A0: ask the owner whether the optional Phase 7 `.exe` is wanted
+- [ ] P6 A0: owner approval, then tag `v1.0` and push
+- [ ] P6 A0: owner decision on the optional Phase 7 `.exe` (not started)
 
 ## DOING
 - [ ] *(none)*
 
 ## DONE
+- [x] P6 A3: final audit pass (comments true, no unused code, limits re-measured: max function 24 lines, nesting 2, largest file 300 lines) and all suites re-run
+- [x] P6 A3: fixed the last label mismatch (`LOOP addLoop` -> `LOOP addloop`) and re-verified the four examples end to end
+- [x] P6 A0: every `1_PRD.md` success criterion checked against the real build; report PDF pages 1, 5 and 12 inspected; sample load + first Step measured at 151 ms + 1 ms
 - [x] P5 A4: project report in Markdown + 12-page PDF, four-minute demo script, 20 viva questions, report screenshots
 - [x] P5 A3: all four demo scenarios executed in the real UI; MOVE error, ZF/JE jump and LOOP countdown verified
 - [x] P5 A0: finished README, report index, `CONTINUE_HERE.md` for the next contributor, phase logs and decisions

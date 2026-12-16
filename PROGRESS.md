@@ -5,14 +5,14 @@
 ## Current status
 | Item | Value |
 |---|---|
-| Overall | 95% complete / 5% remaining |
-| Current phase | Phase 6: final review against the PRD success criteria (0% of this phase done) |
-| Tests | 62/62 test-page checks and 80/80 UI checks in Chrome 158 and Edge 158, plus 49/49 Node engine checks (191 checks) |
-| Open bugs | 0 high, 0 medium, 0 low (4 found and closed: contrast, duplicated helpers, Phase 2 CMP wording, label case) |
-| Code audit | Phase 4 seven-question audit DONE (10 files, 97 functions, 8 code lines saved); final pass is the first Phase 6 task |
-| Estimated time remaining | about 1 to 2 hours of agent work plus owner review |
+| Overall | 100% complete / 0% remaining (phases 0 to 6) |
+| Current phase | Phase 6: final review — DONE; owner approval before the `v1.0` tag |
+| Tests | 62/62 test-page checks and 80/80 UI checks in Chrome 158 and Edge 158, plus 49/49 Node engine checks and 31/31 Phase 6 checks (222 runs in the final pass) |
+| Open bugs | 0 high, 0 medium, 0 low (5 found and closed: contrast, duplicated helpers, Phase 2 CMP wording, label case, leftover uppercase LOOP operand) |
+| Code audit | Phase 4 audit plus the Phase 6 final pass DONE (10 files, 97 functions, no new duplication, all limits pass) |
+| Estimated time remaining | owner review only; no agent work left except the `v1.0` tag on approval |
 | Model in use | DeepSeek V4.1 Flash Free |
-| Last updated | 2026-12-16 07:56 |
+| Last updated | 2026-12-16 08:20 |
 
 ## Phases and weights (total 100%)
 | Phase | Work | Weight | Done (%) | Status |
@@ -23,7 +23,7 @@
 | 3 | UI connected to engine | 15% | 100 | DONE |
 | 4 | Full testing, bug fixing, code simplicity audit | 15% | 100 | DONE |
 | 5 | Report, demo script, viva questions | 10% | 100 | DONE |
-| 6 | Final review against `1_PRD.md` success criteria | 5% | 0 | TODO |
+| 6 | Final review against `1_PRD.md` success criteria | 5% | 100 | DONE (tag `v1.0` on owner approval) |
 | 7 | OPTIONAL `.exe` wrapper (needs owner approval) | bonus | 0 | NOT APPROVED |
 
 **How to compute overall %:** sum of (weight x phase done %) for phases 0 to 6. Phase 7 is not counted.
@@ -74,6 +74,7 @@ Keep it simple. Explain any technical term in one plain sentence.
 | 2026-12-11 | 70% | 3 | Screen wired to the engine (80/80 UI checks at 1280 px and 360 px, 0 console errors) |
 | 2026-12-11 | 85% | 4 | Full audit and cross-browser retest (62/62 test page, 80/80 UI, 49/49 engine; 3 duplicates removed, contrast fixed) |
 | 2026-12-16 | 95% | 5 | Report + 12-page PDF, demo script (verified in UI), 20 viva questions, README, CONTINUE_HERE; Firefox install blocked by admin approval |
+| 2026-12-16 | 100% | 6 | PRD success criteria checked against the build; final audit pass; all four examples end to end; page ready in 151 ms; 62/62 + 80/80 + 49/49 + 31/31; PDF pages inspected |
 
 ## Teaching checkpoints (the AI owes the owner these explanations)
 - [x] After Phase 2: how the engine works (parser, executor, flags) with one worked example

@@ -42,6 +42,26 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
+### C-015  |  2026-12-16 08:20  |  Phase 6  |  Hat: A0 Lead
+Files:       `CODE_JUSTIFICATION.md`, `TASKS.md`, `PROGRESS.md`, `HANDOFF.md`, `CONTINUE_HERE.md`, `CHANGELOG.md`
+Change:      DOC: closed Phase 6. Checked all seven success criteria in `1_PRD.md` section 8 against the real build, added the Phase 6 final-pass result to the audit, and marked the project 100% pending only the owner's approval to tag `v1.0`. The optional Phase 7 `.exe` is left unstarted.
+Why:         Phase 6 in `3_AGENTS.md` section 4; success criteria in `1_PRD.md` section 8; NFR-9.
+Tested by:   Four examples run end to end (AX = 8, 1, 5, 15) both by Run and by repeated Step; all seven rows of the official flag table pass; a fresh page loads in 151 ms and the first Step updates the screen in 1 ms; report file-map line counts re-checked against the files; PDF pages 1, 5 and 12 opened and inspected. Final suites: 62/62 test page, 80/80 UI, 49/49 engine, 31/31 Phase 6 checks, zero console errors.
+Commit:      docs: close Phase 6 and record the final review
+Risk:        Low
+Owner approval needed? Yes, for the `v1.0` tag
+Result:      DONE
+
+### C-014  |  2026-12-16 08:10  |  Phase 6  |  Hat: A3 Quality
+Files:       `js/examples.js`
+Change:      FIX the "Sum 1 to 5" example so the `LOOP` operand is lowercase (`LOOP addloop`), matching the label and the name the explanation prints. Phase 2's normalisation made the uppercase operand work, but the source and the sentence still disagreed.
+Why:         FR-17 explanation quality; completes the C-012 fix, which changed the label line only.
+Tested by:   The example still ends with AX = 15 and BX = 6; every example run and stepped to completion; 62/62 test page, 80/80 UI and 49/49 engine checks pass with zero console errors.
+Commit:      fix: make the example LOOP operand match the label
+Risk:        Low
+Owner approval needed? No
+Result:      DONE
+
 ### C-013  |  2026-12-16 07:55  |  Phase 5  |  Hat: A0 Lead
 Files:       `README.md`, `report/README.md`, `CONTINUE_HERE.md`, `HANDOFF.md`, `TASKS.md`, `PROGRESS.md`, `BUGS.md`, `CHANGELOG.md`
 Change:      DOC: finished the README (what it is, how to run, supported set, tests, structure, documentation, limitations), added the report folder index and a `CONTINUE_HERE.md` handoff for a second contributor or a new AI session, closed BUG-004, and updated the phase-5 boards. Records that Firefox could not be installed because the installer needs administrator approval, so no Firefox result is claimed.
@@ -181,4 +201,4 @@ Result:      DONE
 | 3 | 1 | 2 | 0 | 203 | 70 |
 | 4 | 5 | 1 | 2 | 121 | 55 |
 | 5 | 3 | 1 | 0 | 1 | 1 |
-| 6 | | | | | |
+| 6 | 1 | 1 | 0 | 0 | 1 |

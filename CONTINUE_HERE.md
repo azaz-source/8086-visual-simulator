@@ -4,10 +4,10 @@ This file is for whoever picks up the project next (a teammate or a new AI sessi
 
 ## Where the project stands
 
-- **Overall: 95%.** Phases 0 to 5 are complete; only Phase 6 (final review) and the optional Phase 7 (`.exe`) remain.
+- **Overall: 100%** for phases 0 to 6. Phase 7 (the optional `.exe`) was never approved and is not started.
 - **Branch:** `main`, pushed to `https://github.com/azaz-source/8086-visual-simulator`.
-- **Tags:** `phase-0` to `phase-5`. The final tag will be `v1.0` after Phase 6.
-- **Tests:** 62/62 in `tests/tests.html`, 80/80 in the external UI harness, 49/49 in the external Node engine harness. The two external harnesses are **not** in the repository; the permanent test page is.
+- **Tags:** `phase-0` to `phase-5`; `v1.0` is tagged only after the owner's final approval.
+- **Tests:** 62/62 in `tests/tests.html`, 80/80 in the external UI harness, 49/49 in the external Node engine harness, plus 31/31 Phase 6 checks (examples, flag table, step-to-finish). The two external harnesses are **not** in the repository; the permanent test page is.
 - **Open bugs:** none.
 - **Known gap:** Firefox could not be installed (the installer requires administrator approval), so the report claims only Chrome 158 and Edge 158. Do not claim Firefox unless it is actually run.
 
@@ -18,7 +18,7 @@ This file is for whoever picks up the project next (a teammate or a new AI sessi
 3. `PROGRESS.md` — current percentages and the open owner questions.
 4. `TASKS.md` — what is done and what is left.
 5. `HANDOFF.md` — the latest note between roles.
-6. `CODE_JUSTIFICATION.md` — why every file and function exists.
+6. `CODE_JUSTIFICATION.md` — why every file and function exists, plus the Phase 6 final pass.
 
 ## How to check the project in two minutes
 
@@ -26,14 +26,12 @@ This file is for whoever picks up the project next (a teammate or a new AI sessi
 2. Open `tests/tests.html`: it must print **62 / 62 checks passed** and show no console errors.
 3. Try `MOV AX, [BX]` and Step: a red teaching error must appear with line 1.
 
-## What is left (Phase 6)
+## What is left
 
-1. Re-read `1_PRD.md` section 8 (success criteria) and tick each item against the real build.
-2. Do the final code audit pass required before Phase 6: comments still true, limits still pass, no unused code. Log it in `CODE_JUSTIFICATION.md`.
-3. Run all tests once more in Chrome and Edge.
-4. Confirm the report still matches the final behavior (numbers, file sizes, browser claims).
-5. Ask the owner for final approval, then tag `v1.0` and push.
-6. Ask whether the optional Windows `.exe` (Phase 7) is wanted. Do not start it without approval.
+1. Owner says yes, then tag `v1.0` and push: `git tag v1.0 && git push origin v1.0`.
+2. Optionally add Roshaan as a GitHub collaborator — the exact username is still needed.
+3. Optionally retry the Firefox test with administrator approval, then update report section 7.2 honestly.
+4. Phase 7 (`.exe` wrapper) only if the owner approves; do not start it without that.
 
 ## Rules that must not be broken
 
@@ -49,4 +47,5 @@ This file is for whoever picks up the project next (a teammate or a new AI sessi
 1. Submission deadline (needed for the final report header and submission).
 2. Exact GitHub username for the second contributor (the owner asked to add "Roshaan").
 3. Whether to retry the Firefox test with administrator approval.
-4. Whether Phase 7 (the optional `.exe`) is wanted after Phase 6.
+4. Whether Phase 7 (the optional `.exe`) is wanted.
+5. Approval to tag and publish `v1.0`.
