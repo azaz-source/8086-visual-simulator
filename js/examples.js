@@ -50,7 +50,7 @@ var Examples = (function () {
         "addloop:",
         "ADD AX, BX",
         "INC BX",
-        "LOOP addLoop"
+        "LOOP addloop"
       ].join("\n")
     }
   ];
