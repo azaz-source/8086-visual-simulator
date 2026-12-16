@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8086 Visual Simulator - Project Report</title>
+<style>
+@page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 10pt;
+  line-height: 1.38; color: #1F2933; margin: 0; }
+h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 4mm; color: #16324F; }
+h2 { font-size: 14pt; margin: 6mm 0 2mm; padding-bottom: 1mm;
+  border-bottom: 1.5px solid #2F6FED; color: #16324F; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; color: #16324F; page-break-after: avoid; }
+p { margin: 0 0 2.2mm; text-align: justify; }
+ul, ol { margin: 0 0 2.5mm 5.5mm; padding: 0; }
+li { margin-bottom: 0.8mm; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+  background: #EEF2F7; padding: 0.3mm 1mm; border-radius: 2px; }
+pre.code { font-family: Consolas, "Courier New", monospace; font-size: 8.5pt;
+  background: #F5F7FA; border: 1px solid #D9DEE5; border-radius: 3px;
+  padding: 2mm 3mm; margin: 0 0 3mm; white-space: pre-wrap; page-break-inside: avoid; }
+pre.code code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3.5mm;
+  font-size: 9pt; }
+thead { display: table-header-group; }
+th { background: #E8EEF7; text-align: left; font-weight: bold;
+  border: 1px solid #B9C6D8; padding: 1.2mm 1.6mm; }
+td { border: 1px solid #D9DEE5; padding: 1.2mm 1.6mm; vertical-align: top; }
+tr:nth-child(even) td { background: #FAFBFD; }
+blockquote { margin: 0 0 3mm; padding: 1.5mm 3mm; border-left: 3px solid #2F6FED;
+  background: #F5F8FF; page-break-inside: avoid; }
+blockquote p { margin: 0; }
+img { max-width: 80%; border: 1px solid #D9DEE5; border-radius: 3px;
+  margin: 1.5mm auto 1mm; page-break-inside: avoid; }
+img[src*="mobile"] { max-width: 38%; }
+p > img { display: block; }
+hr { border: none; border-top: 1px solid #D9DEE5; margin: 5mm 0; }
+a { color: #2F6FED; text-decoration: none; }
+h2 + p, h3 + p { page-break-before: avoid; }
+</style>
+</head>
+<body>
+<h1>8086 Visual Simulator</h1>
+<h3>A browser-based, step-by-step learning tool for 8086 assembly language</h3>
+<p><strong>Course:</strong> Microprocessor Systems</p>
+<p><strong>Student:</strong> ____________________________</p>
+<p><strong>Student ID:</strong> ________________________</p>
+<p><strong>Date:</strong> December 2026</p>
+<p><strong>Version:</strong> 1.0</p>
+<p><strong>Repository:</strong> https://github.com/azaz-source/8086-visual-simulator</p>
+<hr>
+<h2>Abstract</h2>
+<p>Learning assembly language is difficult because the state of the processor is invisible. A student can read that <code>ADD AX, BX</code> stores a sum in AX, but cannot see the register change, cannot see which flags are set, and cannot see why a following <code>JE</code> jumps or does not jump.</p>
+<p>This project is a small 8086 visual simulator that runs entirely in a web browser. The user types assembly into an editor and presses <strong>Step</strong>; the simulator highlights the next line, updates the registers and the four condition flags, and prints a plain-English sentence that describes exactly what happened with the real values. <strong>Run</strong> executes the program to the end with a 1000-step safety limit, and <strong>Reset</strong> restores the starting state.</p>
+<p>The simulator supports the 13 instructions required by the project brief (<code>MOV</code>, <code>ADD</code>, <code>SUB</code>, <code>INC</code>, <code>DEC</code>, <code>CMP</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>JMP</code>, <code>JE</code>, <code>JNE</code>, <code>LOOP</code>), the registers AX to DX with their 8-bit halves, and the flags ZF, CF, SF and OF. It includes four ready-made example programs and teaching-style error messages with line numbers.</p>
+<p>The project is deliberately small: about 1,500 lines of plain HTML, CSS and JavaScript, no frameworks, no build step and no network access. It opens by double-clicking <code>index.html</code>. The engine is separated from the screen by a six-function <code>Sim</code> API, so the CPU logic can be tested without a browser. A permanent test page contains 62 checks, a separate UI harness contains 80 checks, and a Node harness contains 49 engine checks. All of them pass in Chrome 158 and Edge 158. Firefox is named in the requirements but could not be installed in this environment; that gap is reported rather than hidden (section 7.2).</p>
+<hr>
+<h2>1. Introduction</h2>
+<h3>1.1 The problem</h3>
+<p>In a microprocessor course, students meet two difficulties at the same time: they must learn a new programming language and a machine whose internal state is hidden. Textbooks show a register diagram before and after an instruction, but the student cannot experiment with it. Professional tools such as emu8086 solve this, but they are paid, Windows-only and visually crowded, which makes them unsuitable for a first lesson or a quick demonstration on any laptop.</p>
+<h3>1.2 Goals</h3>
+<p>The project has four goals, taken from the product requirements:</p>
+<ol><li>Make CPU behaviour <strong>visible</strong>: registers, flags and the current line.</li><li>Make every step <strong>understandable</strong> through a plain-English explanation.</li><li>Be <strong>simple to run</strong>: one page, no installation, no internet connection.</li><li>Be <strong>small enough to finish and to explain</strong> in a university project.</li></ol>
+<h3>1.3 Non-goals</h3>
+<p>The project deliberately does not implement real hardware, the full 8086 instruction set, memory addressing such as <code>[BX]</code>, the stack, <code>CALL</code>/<code>RET</code>, interrupts, user accounts, a backend, or saving programs on a server. These are outside the MVP scope defined in the requirements document.</p>
+<h3>1.4 Intended users</h3>
+<p>The primary user is a computer-engineering student learning 8086 assembly. The secondary user is the course teacher, who needs a reliable demonstration that runs on any laptop.</p>
+<hr>
+<h2>2. What the simulator does</h2>
+<p>The application is a single screen with four areas: the code editor, the register panel, the flag panel and the explanation bar.</p>
+<p><strong>Editing.</strong> The user types or pastes assembly, one instruction per line. Labels end with a colon (<code>again:</code>), comments start with a semicolon, and instruction names are case-insensitive. Numbers may be written in decimal (<code>10</code>), hexadecimal (<code>0Ah</code> or <code>0x0A</code>) or binary (<code>1010b</code>). Negative immediates such as <code>MOV AX, -5</code> are accepted and stored as two's complement, which was an explicit owner-approved amendment to the original brief.</p>
+<p><strong>Running.</strong> <strong>Step</strong> executes exactly one instruction. <strong>Run</strong> executes until the program ends, a parsing error appears, or 1000 instructions have run. <strong>Reset</strong> restores every register, flag and the program counter. Space or Enter also steps when the focus is not inside an editor control. The <strong>Example</strong> dropdown loads one of four programs.</p>
+<p><strong>Watching.</strong> After every step, the simulator highlights the next line to run. Registers that changed flash amber, and so do flags that changed. Each half-register is displayed next to its parent, for example <code>AH 00 AL 08</code> beside <code>AX 0008</code>. The explanation bar shows the instruction and a sentence such as:</p>
+<blockquote><p><strong>ADD AX, BX</strong> — Added BX (3) to AX (5). Result 8 stored in AX. Program finished.</p></blockquote>
+<p><strong>Errors.</strong> A syntax problem is shown in a red bar with its line number, the offending line is marked red, and Step and Run are disabled until the code is fixed. The messages teach rather than scold, for example:</p>
+<blockquote><p><strong>Error</strong> — Line 1: Memory operands like [BX] are not supported yet. Use a register (AX, BX, CX or DX).</p></blockquote>
+<p><strong>Examples.</strong> The four built-in programs are: add two numbers, compare two equal values and jump, count down from five with <code>LOOP</code>, and sum the numbers 1 to 5.</p>
+<h3>2.1 The 13 supported instructions</h3>
+<table><thead><tr><th>Instruction</th><th>Meaning</th><th>Flags affected</th></tr></thead><tbody>
+<tr><td><code>MOV d, s</code></td><td>copy source into destination</td><td>none</td></tr>
+<tr><td><code>ADD d, s</code></td><td>d = d + s</td><td>ZF, CF, SF, OF</td></tr>
+<tr><td><code>SUB d, s</code></td><td>d = d − s</td><td>ZF, CF, SF, OF</td></tr>
+<tr><td><code>INC d</code></td><td>d = d + 1</td><td>ZF, SF, OF; <strong>CF unchanged</strong></td></tr>
+<tr><td><code>DEC d</code></td><td>d = d − 1</td><td>ZF, SF, OF; <strong>CF unchanged</strong></td></tr>
+<tr><td><code>CMP d, s</code></td><td>compute d − s, discard result</td><td>ZF, CF, SF, OF</td></tr>
+<tr><td><code>AND d, s</code></td><td>bitwise AND</td><td>ZF, SF; CF = 0, OF = 0</td></tr>
+<tr><td><code>OR d, s</code></td><td>bitwise OR</td><td>ZF, SF; CF = 0, OF = 0</td></tr>
+<tr><td><code>XOR d, s</code></td><td>bitwise exclusive OR</td><td>ZF, SF; CF = 0, OF = 0</td></tr>
+<tr><td><code>JMP label</code></td><td>jump always</td><td>none</td></tr>
+<tr><td><code>JE label</code></td><td>jump if ZF = 1</td><td>none</td></tr>
+<tr><td><code>JNE label</code></td><td>jump if ZF = 0</td><td>none</td></tr>
+<tr><td><code>LOOP label</code></td><td>CX = CX − 1, jump if CX ≠ 0</td><td>none</td></tr>
+</tbody></table>
+<p>The operand width (8 or 16 bits) is decided by the destination register. Mixing widths, such as <code>MOV AL, BX</code>, is rejected with a teaching message.</p>
+<hr>
+<h2>3. Running the simulator</h2>
+<ol><li>Open the project folder.</li><li>Double-click <code>index.html</code>.</li><li>Choose an example, or type a program.</li><li>Press <strong>Step</strong> to execute one instruction, <strong>Run</strong> to execute the rest, or <strong>Reset</strong> to start again.</li></ol>
+<p>No server, installation, account or internet connection is required. The application uses only classic <code>&lt;script&gt;</code> tags, so it also works when the file is opened directly from disk.</p>
+<p><img src="screenshots/desktop-finished.png" alt="Figure 1: the simulator after running the first example"></p>
+<hr>
+<h2>4. Architecture</h2>
+<p>The code is split into small modules with one job each. The browser loads them in dependency order:</p>
+<table><thead><tr><th>File</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td><code>js/cpu.js</code></td><td>register names and widths, CPU state, 8/16-bit reads and writes</td></tr>
+<tr><td><code>js/parser.js</code></td><td>source text → instruction list and label map, or line-numbered errors</td></tr>
+<tr><td><code>js/executor.js</code></td><td>one handler per instruction, including the exact flag rules</td></tr>
+<tr><td><code>js/sim.js</code></td><td>the public <code>Sim</code> API and the before/after diff</td></tr>
+<tr><td><code>js/explain.js</code></td><td>plain-English sentence for every instruction</td></tr>
+<tr><td><code>js/examples.js</code></td><td>the four example programs</td></tr>
+<tr><td><code>js/ui.js</code></td><td>DOM rendering and button handlers</td></tr>
+<tr><td><code>css/style.css</code></td><td>layout, colours, highlights and responsive rules</td></tr>
+<tr><td><code>index.html</code></td><td>the static screen skeleton</td></tr>
+</tbody></table>
+<p>The most important design decision is the separation between the <strong>engine</strong> and the <strong>screen</strong>. The engine never touches the DOM, and the screen never does CPU arithmetic. They communicate only through the <code>Sim</code> API:</p>
+<table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Sim.load(text)</code></td><td>parse the text, resolve labels, reset the CPU</td></tr>
+<tr><td><code>Sim.step()</code></td><td>run one instruction and return a <code>StepResult</code></td></tr>
+<tr><td><code>Sim.run(maxSteps)</code></td><td>run to the end, an error or the step limit</td></tr>
+<tr><td><code>Sim.reset()</code></td><td>restore the starting state but keep the program</td></tr>
+<tr><td><code>Sim.getState()</code></td><td>return a copy of the registers, flags and counter</td></tr>
+<tr><td><code>Sim.getProgram()</code></td><td>return a copy of the parsed program</td></tr>
+</tbody></table>
+<p>A <code>StepResult</code> contains the executed line, the explanation, the next line, whether the program finished, an optional error, and a <code>changes</code> object listing only the registers and flags that actually changed. The UI uses those fields directly: <code>nextLine</code> moves the highlight, <code>changes</code> drives the amber flashes, and <code>explanation</code> fills the bar.</p>
+<h3>4.1 What happens on one step</h3>
+<ol><li><code>Sim.step()</code> checks that a program is loaded and not finished.</li><li>It copies the CPU state (the "before" snapshot).</li><li>It asks <code>Executor.execute()</code> to run the instruction at the program counter.</li><li>The executor reads its operands through <code>Cpu.readReg</code>, computes the result, writes it with <code>Cpu.writeReg</code>, and sets the flags.</li><li><code>Sim</code> increases the step counter, copies the state again, and diffs before and after.</li><li><code>Explain.explain()</code> builds the sentence from the before and after states.</li><li>The UI paints the state, the explanation and the changes.</li></ol>
+<p>Because the executor always works on masked 8- or 16-bit values, the display and the flags can never disagree about the width of a result.</p>
+<h3>4.2 A worked example</h3>
+<p>For <code>MOV AX, 5</code>, <code>MOV BX, 3</code>, <code>ADD AX, BX</code>:</p>
+<ul><li>The parser produces three instruction objects. The third is <code>{ op: "ADD", dest: "AX", src: "BX", srcType: "reg", line: 3 }</code>.</li><li>The CPU stores only AX, BX, CX and DX as 16-bit numbers. There is no separate AL register that could get out of sync.</li><li><code>ADD</code> reads 5 and 3, stores 8, and computes: ZF = 0 (result not zero), CF = 0 (no unsigned overflow), SF = 0 (top bit clear), OF = 0 (signed result fits).</li><li>The diff reports <code>AX: 5 → 8</code> and no changed flags, so only AX flashes.</li><li>The explanation reads: "Added BX (3) to AX (5). Result 8 stored in AX."</li></ul>
+<hr>
+<h2>5. Instruction semantics and flags</h2>
+<h3>5.1 Register model</h3>
+<p>AX, BX, CX and DX are the real storage. AL, AH, BL, BH, CL, CH, DL and DH are <strong>views</strong> of those 16-bit values:</p>
+<ul><li>Reading <code>AL</code> returns the low 8 bits of AX; reading <code>AH</code> returns the high 8 bits.</li><li>Writing <code>AL</code> replaces the low byte and keeps the high byte; writing <code>AH</code> does the opposite.</li></ul>
+<p>This design makes it impossible for <code>AX</code> and its halves to disagree, which is a common source of bugs in simple simulators.</p>
+<h3>5.2 Flag rules</h3>
+<p>For an N-bit result (N = 8 or 16):</p>
+<ul><li><strong>ZF</strong> = 1 when the masked result is zero.</li><li><strong>SF</strong> = the most significant bit of the result.</li><li><strong>CF for addition</strong> = 1 when the unsigned sum exceeds the N-bit maximum.</li><li><strong>CF for subtraction and comparison</strong> = 1 when unsigned destination &lt; source (a borrow).</li><li><strong>OF for addition</strong> = 1 when both inputs have the same sign and the result has a different sign.</li><li><strong>OF for subtraction and comparison</strong> = 1 when the inputs have different signs and the result sign differs from the destination.</li></ul>
+<p>Two 8086 quirks are implemented deliberately:</p>
+<ol><li><code>INC</code> and <code>DEC</code> do <strong>not</strong> change CF.</li><li><code>AND</code>, <code>OR</code> and <code>XOR</code> always clear CF and OF.</li></ol>
+<p><code>LOOP</code> changes only CX and the program counter; it does not touch the flags. With CX = 0 it wraps to 65535, exactly as the real processor does; the 1000-step limit stops the run instead of hanging the page.</p>
+<h3>5.3 Carry versus overflow</h3>
+<p>Carry and overflow answer different questions, and confusing them is the most common student mistake:</p>
+<ul><li><strong>CF</strong> treats the numbers as <strong>unsigned</strong>. It says that the result does not fit in 8 or 16 bits when read as 0 to 255 or 0 to 65535.</li><li><strong>OF</strong> treats the numbers as <strong>signed</strong> (two's complement). It says that the mathematical result cannot be represented in the available bits with a sign.</li></ul>
+<p>For example, <code>255 + 1</code> in 8 bits gives 0 with CF = 1 and OF = 0: the unsigned sum overflowed, but the signed interpretation (+127 + 1) is also representable. <code>127 + 1</code> gives 128 (0x80) with CF = 0 and OF = 1: the unsigned sum fits, but the signed result +128 does not. The simulator sets the two flags with separate formulas, so students can see the difference on the screen.</p>
+<h3>5.4 The official test table</h3>
+<table><thead><tr><th>Program</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>MOV AX, 5</code> / <code>ADD AX, 3</code></td><td>AX = 8, all flags 0</td><td>PASS</td></tr>
+<tr><td><code>MOV AL, 255</code> / <code>ADD AL, 1</code></td><td>AX = 0, ZF = 1, CF = 1</td><td>PASS</td></tr>
+<tr><td><code>MOV AL, 127</code> / <code>ADD AL, 1</code></td><td>AX = 128, SF = 1, OF = 1</td><td>PASS</td></tr>
+<tr><td><code>MOV AX, 3</code> / <code>SUB AX, 5</code></td><td>AX = 0xFFFE, CF = 1, SF = 1</td><td>PASS</td></tr>
+<tr><td><code>MOV AX, 5</code> / <code>CMP AX, 5</code></td><td>AX = 5, ZF = 1</td><td>PASS</td></tr>
+<tr><td><code>MOV AL, 255</code> / <code>ADD AL, 1</code> / <code>INC AL</code></td><td>AX = 1, CF stays 1</td><td>PASS</td></tr>
+<tr><td><code>MOV AX, 0F0Fh</code> / <code>AND AX, 00FFh</code></td><td>AX = 0x000F</td><td>PASS</td></tr>
+<tr><td><code>MOV AX, 7</code> / <code>XOR AX, AX</code></td><td>AX = 0, ZF = 1</td><td>PASS</td></tr>
+<tr><td><code>MOV CX, 3</code> / <code>INC AX</code> / <code>LOOP</code></td><td>AX = 3, CX = 0</td><td>PASS</td></tr>
+</tbody></table>
+<hr>
+<h2>6. The screen</h2>
+<h3>6.1 Layout</h3>
+<p>On a wide screen the editor occupies the left column, while the registers, flags and explanation occupy the right column. On a phone-width screen the panels stack in the order controls, editor, registers and flags, explanation. The layout was tested at 1280 × 800 and 360 × 740.</p>
+<p><img src="screenshots/desktop-flags.png" alt="Figure 2: flags after CMP AX, BX"></p>
+<h3>6.2 Button states</h3>
+<p>The buttons follow a small state table, so the user cannot press an action that makes no sense:</p>
+<table><thead><tr><th>Situation</th><th>Step</th><th>Run</th><th>Reset</th></tr></thead><tbody>
+<tr><td>Program ready</td><td>enabled</td><td>enabled</td><td>enabled</td></tr>
+<tr><td>Program finished</td><td>disabled</td><td>disabled</td><td>enabled</td></tr>
+<tr><td>Parse error</td><td>disabled</td><td>disabled</td><td>enabled</td></tr>
+<tr><td>Empty program</td><td>disabled</td><td>disabled</td><td>disabled</td></tr>
+</tbody></table>
+<h3>6.3 Explanations</h3>
+<p>Each instruction has its own sentence template. Arithmetic sentences show the old value and the new value; comparisons say whether the values were equal; jumps say whether the condition was true. After the operation sentence, the simulator adds one clause for every flag that changed, for example:</p>
+<blockquote><p>Carry flag = 1 because the result did not fit in 8 bits.</p></blockquote>
+<p>Only flags that actually changed are mentioned, which keeps the bar short. <code>CMP</code> is a special case: its subtraction result is discarded, so the comparison sentence names equality directly and the flag sentence does not repeat ZF.</p>
+<h3>6.4 Error handling</h3>
+<p><img src="screenshots/desktop-error.png" alt="Figure 3: a teaching error with its line marked"></p>
+<p>Every parser error carries a line number and a message written for a beginner. The line is marked in red, the bar turns red, and the buttons are disabled. Pressing Reset does not hide the error: it stays visible until the code is changed, so the student can read it while fixing the line.</p>
+<h3>6.5 Accessibility</h3>
+<ul><li>The page is fully keyboard-operable: Tab moves through the editor and buttons, and Space or Enter steps when focus is outside the editor.</li><li>Text contrast was measured with the WCAG formula. The flag green was darkened until white text reaches 4.96:1, the error red reaches 4.80:1 on white, and line numbers reach 6.46:1.</li><li>The layout does not scroll horizontally at 360 px.</li></ul>
+<p><img src="screenshots/mobile-ready.png" alt="Figure 4: the mobile layout at 360 px"></p>
+<hr>
+<h2>7. Testing</h2>
+<h3>7.1 Test layers</h3>
+<table><thead><tr><th>Layer</th><th>Checks</th><th>What it proves</th></tr></thead><tbody>
+<tr><td><code>tests/tests.html</code></td><td>62</td><td>parser, every flag rule, jumps, LOOP, number formats, errors, explanations, step limit</td></tr>
+<tr><td>UI harness (external)</td><td>80</td><td>button states, examples, highlights, error bar, keyboard, 1280 px and 360 px</td></tr>
+<tr><td>Node engine harness (external)</td><td>49</td><td>the same engine logic without a browser, for fast regression runs</td></tr>
+</tbody></table>
+<p>The permanent test page runs the real application scripts in the browser, so a pass is not a mock: it is the same code the user runs. The UI harness drives a headless browser through the DevTools protocol and reads the actual DOM.</p>
+<h3>7.2 Browsers tested</h3>
+<table><thead><tr><th>Browser</th><th>Version</th><th>Test-page result</th><th>UI result</th></tr></thead><tbody>
+<tr><td>Google Chrome</td><td>158.0.8127.38</td><td>62 / 62</td><td>80 / 80</td></tr>
+<tr><td>Microsoft Edge</td><td>158.0.4370.61</td><td>62 / 62</td><td>80 / 80</td></tr>
+</tbody></table>
+<p>Firefox is named in NFR-2 but could not be installed: both the standard installer and the MSI package require an administrator approval that was not available in the development environment. No Firefox result is claimed. Once Firefox is installed, the permanent test page can be opened in it in one click; the interaction harness would need a WebDriver port.</p>
+<p>A Step press takes <strong>0.62 ms on average</strong> over 100 presses, including the DOM update. The requirement allows 100 ms.</p>
+<h3>7.3 Bugs found and fixed</h3>
+<p>Three real defects were found by testing and fixed:</p>
+<ol><li><strong>CMP explanation read the wrong zero flag.</strong> The sentence used the flag value from before the subtraction, so equal values were described as unequal. The explanation now reads the state after the instruction, and a permanent test covers it.</li><li><strong>The UI element cache used the wrong keys.</strong> The cache stored camelCase names while the HTML ids are hyphenated, so rendering silently did nothing. The cache now uses the hyphenated ids, and the 80 UI checks would catch a regression.</li><li><strong>Three text colours failed the contrast guideline.</strong> White on the flag green measured 3.41:1 and the error red 4.38:1. Both colours were darkened and the line numbers switched to the muted colour.</li></ol>
+<hr>
+<h2>8. Code simplicity audit</h2>
+<p>The audit asked seven questions of every file and function: what it does, which requirement needs it, why it is written that way, whether a simpler way exists, what breaks if it is removed, whether a student can explain it in 30 seconds, and whether to keep, simplify or remove it.</p>
+<h3>8.1 Limits</h3>
+<table><thead><tr><th>Limit</th><th>Required</th><th>Actual</th></tr></thead><tbody>
+<tr><td>Lines per function</td><td>25 maximum</td><td>24 (<code>loadFromEditor</code>)</td></tr>
+<tr><td>Control-flow nesting</td><td>3 maximum</td><td>2</td></tr>
+<tr><td>Lines per file</td><td>300 maximum</td><td>300 (<code>ui.js</code>, exactly at the limit)</td></tr>
+<tr><td>Duplicate logic</td><td>none</td><td>none found after the audit</td></tr>
+<tr><td>Unused code</td><td>none</td><td>none; all 34 CSS selectors are used</td></tr>
+</tbody></table>
+<h3>8.2 Main simplifications</h3>
+<ol><li><strong>One mask helper instead of three copies.</strong> The parser and the executor each defined <code>maskOf()</code> returning 0xFF or 0xFFFF. Both now call <code>Cpu.maskOf()</code>.</li><li><strong>One guard for Step and Run.</strong> The two entry points repeated the same "no program loaded" and "step limit" checks and messages. <code>Sim.guard()</code> now performs both.</li><li><strong>One reload path in the UI.</strong> Step and Run each contained the same "if the code changed, reload it" block. <code>ensureLoaded()</code> replaces both, and the single-use <code>setStepCount()</code> was inlined.</li></ol>
+<p>The audit added 42 missing function comments, as required by the project rules. Honest accounting: file size grew by 25 lines overall, but <strong>8 lines of actual code were removed</strong>. Nothing visible was removed, and all tests were re-run after every change. The full tables for all 10 files and 97 functions are in <code>CODE_JUSTIFICATION.md</code>.</p>
+<hr>
+<h2>9. Requirements coverage</h2>
+<h3>9.1 Mandatory functional requirements</h3>
+<table><thead><tr><th>Area</th><th>Requirement</th><th>Status</th></tr></thead><tbody>
+<tr><td>Editor</td><td>FR-1 type or paste assembly</td><td>Done</td></tr>
+<tr><td>Line marker</td><td>FR-2 highlight the next instruction</td><td>Done</td></tr>
+<tr><td>Examples</td><td>FR-3 load a ready-made program</td><td>Done</td></tr>
+<tr><td>Syntax</td><td>FR-4 labels, comments, case, blank lines</td><td>Done</td></tr>
+<tr><td>Numbers</td><td>FR-5 decimal, hex, binary</td><td>Done</td></tr>
+<tr><td>Controls</td><td>FR-6 Step, FR-7 Run with limit, FR-8 Reset</td><td>Done</td></tr>
+<tr><td>Finish</td><td>FR-9 "Program finished"</td><td>Done</td></tr>
+<tr><td>Registers</td><td>FR-12 AX–DX with 8-bit halves</td><td>Done</td></tr>
+<tr><td>Highlights</td><td>FR-13 registers, FR-14 flags</td><td>Done</td></tr>
+<tr><td>Explanation</td><td>FR-17 plain English with real values</td><td>Done</td></tr>
+<tr><td>Errors</td><td>FR-18 line number and teaching message</td><td>Done</td></tr>
+</tbody></table>
+<h3>9.2 Non-functional requirements</h3>
+<table><thead><tr><th>Requirement</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>NFR-1 offline, no build step</td><td>opened from disk in all tested browsers</td></tr>
+<tr><td>NFR-2 current Chrome, Edge, Firefox</td><td>Chrome 158 and Edge 158 verified; Firefox not tested (see 7.2)</td></tr>
+<tr><td>NFR-3 plain HTML/CSS/JS, no frameworks</td><td>script tags only; no imports, no packages</td></tr>
+<tr><td>NFR-4 Step under 100 ms</td><td>0.62 ms average, measured over 100 presses</td></tr>
+<tr><td>NFR-5 readable, commented</td><td>one-line "why" comment on every function</td></tr>
+<tr><td>NFR-6 usable at 360 px</td><td>verified at 360 × 740, no horizontal scroll</td></tr>
+<tr><td>NFR-7 simplicity limits</td><td>function 24/25, nesting 2/3, file 300/300</td></tr>
+<tr><td>NFR-8 justified code</td><td>full audit in <code>CODE_JUSTIFICATION.md</code></td></tr>
+<tr><td>NFR-9 traceable work</td><td>every change in <code>CHANGELOG.md</code></td></tr>
+<tr><td>NFR-10 comments explain why</td><td>comment audit in <code>CODE_JUSTIFICATION.md</code></td></tr>
+</tbody></table>
+<p>Optional requirements (FR-10 to FR-11 and FR-15 to FR-19) were intentionally not built; they are stretch features and were not approved for this submission.</p>
+<hr>
+<h2>10. Limitations</h2>
+<ul><li>Only 13 instructions are supported. Memory operands, the stack and <code>CALL</code>/<code>RET</code> are rejected with a clear message.</li><li>Only AX, BX, CX and DX are shown. SI, DI, SP, BP and IP are not implemented.</li><li>Values cannot be switched between hex, decimal and binary on screen. Registers are shown in hex; explanations use decimal.</li><li>Programs cannot be saved or exported.</li><li>Label names are case-insensitive; the explanation shows the normalised lowercase form (for example, a user who writes <code>addLoop:</code> sees <code>addloop</code> in the jump sentence).</li><li>Firefox was not tested: it could not be installed without administrator approval. Chrome and Edge are both Chromium, so only one browser engine was verified, and NFR-2 is partially met.</li></ul>
+<hr>
+<h2>11. Future work</h2>
+<p>The natural next steps are the approved stretch features: a speed slider for animated running, a value-format toggle, a stack view with <code>PUSH</code>/<code>POP</code>, a memory table, <code>MUL</code>/<code>DIV</code>, step-back, and log export. A second improvement is a Firefox version of the interaction harness, either through WebDriver or by making the harness browser-neutral. Finally, the optional Windows <code>.exe</code> wrapper would let the tool be distributed without a browser, but the plain web page remains the primary delivery because it is the most portable.</p>
+<hr>
+<h2>12. Demonstration</h2>
+<p>The full demo script is in <code>DEMO_SCRIPT.md</code>. It follows the four scenarios in the product requirements:</p>
+<ol><li>Load <strong>Add two numbers</strong> and press Step three times: show AX change from 0 to 5 to 8 and the final explanation.</li><li>Load <strong>Compare values</strong>, step to <code>CMP AX, BX</code>: show ZF lighting up and explain why the following <code>JE</code> is taken.</li><li>Load <strong>Countdown loop</strong>: show CX decreasing and AX increasing, one iteration at a time.</li><li>Type <code>MOVE AX, 5</code>: show the red teaching error and the "Did you mean MOV?" hint.</li></ol>
+<p>Each scenario was executed against the final build while writing the script.</p>
+<hr>
+<h2>13. Conclusion</h2>
+<p>The project delivers a complete, offline 8086 visual simulator for the required instruction set. It meets every mandatory functional requirement and the non-functional requirements that can be demonstrated in this environment. The engine is separated from the screen, the flag rules follow the 8086 specification including its two well-known exceptions, and every step is explained in plain English.</p>
+<p>The most valuable outcome is not the instruction count but the feedback loop: the student changes one line, presses Step, and immediately sees the register, the flags and a sentence that connects the two. That is the part a textbook cannot provide, and it is the reason the tool is worth using in a first microprocessor course.</p>
+<hr>
+<h2>Appendix A: Example programs</h2>
+<p><strong>Add two numbers</strong></p>
+<pre class="code"><code>; Add two numbers
+MOV AX, 5
+MOV BX, 3
+ADD AX, BX</code></pre>
+<p><strong>Compare values</strong></p>
+<pre class="code"><code>; Compare two equal values and jump accordingly
+MOV AX, 5
+MOV BX, 5
+CMP AX, BX
+JE equal
+MOV AX, 0
+JMP done
+equal:
+MOV AX, 1
+done:</code></pre>
+<p><strong>Countdown loop</strong></p>
+<pre class="code"><code>; Count down from 5, adding 1 to AX each time
+MOV CX, 5
+MOV AX, 0
+again:
+INC AX
+LOOP again</code></pre>
+<p><strong>Sum 1 to 5</strong></p>
+<pre class="code"><code>; Add 1 + 2 + 3 + 4 + 5 into AX
+MOV AX, 0
+MOV CX, 5
+MOV BX, 1
+addloop:
+ADD AX, BX
+INC BX
+LOOP addloop</code></pre>
+<h2>Appendix B: File map</h2>
+<table><thead><tr><th>Path</th><th>Lines</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>index.html</code></td><td>73</td><td>screen skeleton and script order</td></tr>
+<tr><td><code>css/style.css</code></td><td>266</td><td>layout, colours, highlights, responsive rules</td></tr>
+<tr><td><code>js/cpu.js</code></td><td>86</td><td>registers, flags, CPU state, 8/16-bit access</td></tr>
+<tr><td><code>js/parser.js</code></td><td>247</td><td>parser and teaching errors</td></tr>
+<tr><td><code>js/executor.js</code></td><td>158</td><td>instruction handlers and flag formulas</td></tr>
+<tr><td><code>js/sim.js</code></td><td>132</td><td>public API and state diff</td></tr>
+<tr><td><code>js/explain.js</code></td><td>153</td><td>explanation sentences</td></tr>
+<tr><td><code>js/examples.js</code></td><td>64</td><td>four example programs</td></tr>
+<tr><td><code>js/ui.js</code></td><td>300</td><td>rendering and event handlers</td></tr>
+<tr><td><code>tests/tests.html</code></td><td>277</td><td>62 permanent checks</td></tr>
+</tbody></table>
+<p>Supporting documents: <code>README.md</code> (how to run), <code>CHANGELOG.md</code> (every change), <code>CODE_JUSTIFICATION.md</code> (audit), <code>PROGRESS.md</code> (phase status), <code>BUGS.md</code> (found and closed defects), and <code>docs/</code> (the original project documents).</p>
+</body>
+</html>

@@ -47,7 +47,7 @@ var Examples = (function () {
         "MOV AX, 0",
         "MOV CX, 5",
         "MOV BX, 1",
-        "addLoop:",
+        "addloop:",
         "ADD AX, BX",
         "INC BX",
         "LOOP addLoop"
