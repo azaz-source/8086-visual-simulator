@@ -1,6 +1,6 @@
 # HANDOFF (newest first)
 
-## [2026-12-16 08:25] A3 -> A0
+## [2026-12-16 08:02] A3 -> A0
 Subject: Phase 6 review done; only the `v1.0` tag is left
 Details: All seven success criteria in `1_PRD.md` section 8 checked against the real build. Four examples verified end to end by both Run and Step, official flag table re-checked, page load + first Step measured at 151 ms + 1 ms, report file-map counts re-verified, PDF pages inspected. One leftover label mismatch (`LOOP addLoop`) fixed. All suites pass: 62/62 test page, 80/80 UI, 49/49 engine, 31/31 Phase 6 checks.
 Needs: A0 to ask the owner for final approval, then tag `v1.0` and push. Also still open: Roshaan's GitHub username for the collaborator invite, and whether the optional Phase 7 `.exe` is wanted.

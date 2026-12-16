@@ -42,7 +42,7 @@ A short table of every decision the owner approved. The AI adds a row each time 
 
 ## Entries (newest first)
 
-### C-015  |  2026-12-16 08:20  |  Phase 6  |  Hat: A0 Lead
+### C-015  |  2026-12-16 08:02  |  Phase 6  |  Hat: A0 Lead
 Files:       `CODE_JUSTIFICATION.md`, `TASKS.md`, `PROGRESS.md`, `HANDOFF.md`, `CONTINUE_HERE.md`, `CHANGELOG.md`
 Change:      DOC: closed Phase 6. Checked all seven success criteria in `1_PRD.md` section 8 against the real build, added the Phase 6 final-pass result to the audit, and marked the project 100% pending only the owner's approval to tag `v1.0`. The optional Phase 7 `.exe` is left unstarted.
 Why:         Phase 6 in `3_AGENTS.md` section 4; success criteria in `1_PRD.md` section 8; NFR-9.
@@ -52,7 +52,7 @@ Risk:        Low
 Owner approval needed? Yes, for the `v1.0` tag
 Result:      DONE
 
-### C-014  |  2026-12-16 08:10  |  Phase 6  |  Hat: A3 Quality
+### C-014  |  2026-12-16 07:59  |  Phase 6  |  Hat: A3 Quality
 Files:       `js/examples.js`
 Change:      FIX the "Sum 1 to 5" example so the `LOOP` operand is lowercase (`LOOP addloop`), matching the label and the name the explanation prints. Phase 2's normalisation made the uppercase operand work, but the source and the sentence still disagreed.
 Why:         FR-17 explanation quality; completes the C-012 fix, which changed the label line only.
